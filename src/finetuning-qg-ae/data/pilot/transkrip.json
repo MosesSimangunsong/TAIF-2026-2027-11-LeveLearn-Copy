@@ -1,0 +1,111 @@
+{
+  "bahasa": "id",
+  "model": "small",
+  "segmen": [
+    {
+      "start_relatif": 0.0,
+      "end_relatif": 10.0,
+      "start_absolut": 250.0,
+      "end_absolut": 260.0,
+      "teks": "lebih sederhana, lebih simple. Bagaimana caranya? Kita akan melihat sama-sama. Yang pertama kita akan"
+    },
+    {
+      "start_relatif": 10.0,
+      "end_relatif": 20.0,
+      "start_absolut": 260.0,
+      "end_absolut": 270.0,
+      "teks": "mereduksi empat baris pertama ya. Dari baris satu sampai empat itu akan kita reduksi ya"
+    },
+    {
+      "start_relatif": 20.0,
+      "end_relatif": 28.0,
+      "start_absolut": 270.0,
+      "end_absolut": 278.0,
+      "teks": "menjadi tabel seperti ini kemudian jadi tabel yang seperti ini. Yang pertama kita lihat adalah baris"
+    },
+    {
+      "start_relatif": 28.0,
+      "end_relatif": 39.0,
+      "start_absolut": 278.0,
+      "end_absolut": 289.0,
+      "teks": "satu dan dua. Jadi kalau kita perhatikan di sini, di baris satu dan dua, P dan Knya itu sama-sama dengan"
+    },
+    {
+      "start_relatif": 39.0,
+      "end_relatif": 45.0,
+      "start_absolut": 289.0,
+      "end_absolut": 295.0,
+      "teks": "true ya, P dan K sama-sama true. Tetapi Rnya disitu ada nilai true dan false. Jadi kita"
+    },
+    {
+      "start_relatif": 45.0,
+      "end_relatif": 61.0,
+      "start_absolut": 295.0,
+      "end_absolut": 311.0,
+      "teks": "lambangkan dengan star. Jadi star ini menggambarkan true dan false seperti ini. Ini adalah jokernya. Dan itu menghasilkan nilai true."
+    },
+    {
+      "start_relatif": 61.0,
+      "end_relatif": 69.0,
+      "start_absolut": 311.0,
+      "end_absolut": 319.0,
+      "teks": "Berikutnya kita lihat baris tiga dan empat. Baris tiga dan empat kalau kita lihat Pnya true kemudian"
+    },
+    {
+      "start_relatif": 69.0,
+      "end_relatif": 78.0,
+      "start_absolut": 319.0,
+      "end_absolut": 328.0,
+      "teks": "kemudian Knya adalah false. Dan Rnya sama true dan false dan dia menghasilkan true. Jadi empat baris pertama ini"
+    },
+    {
+      "start_relatif": 78.0,
+      "end_relatif": 88.0,
+      "start_absolut": 328.0,
+      "end_absolut": 338.0,
+      "teks": "kita sudah bisa gambarkan jadi tabel yang ini ya. Berikutnya ini kita reduksi lagi ya. Di situ kita lihat nilai"
+    },
+    {
+      "start_relatif": 88.0,
+      "end_relatif": 95.0,
+      "start_absolut": 338.0,
+      "end_absolut": 345.0,
+      "teks": "Pnya true dan Knya ada nilai true dan false. Tetapi dia tetap menghasilkan nilai yang sama."
+    },
+    {
+      "start_relatif": 95.0,
+      "end_relatif": 104.0,
+      "start_absolut": 345.0,
+      "end_absolut": 354.0,
+      "teks": "Sehingga bisa kita reduksi menjadi satu baris seperti ini. Ya, true, star, star, true. Ini menguakili empat baris pertama."
+    },
+    {
+      "start_relatif": 104.0,
+      "end_relatif": 113.0,
+      "start_absolut": 354.0,
+      "end_absolut": 363.0,
+      "teks": "Dan kemudian ini kita pindahkan ke sini. Berikutnya adalah yang kelima. Yang kelima itu menjadi dua di sini ya."
+    },
+    {
+      "start_relatif": 113.0,
+      "end_relatif": 124.0,
+      "start_absolut": 363.0,
+      "end_absolut": 374.0,
+      "teks": "False, true, true, false, false, true, true, false, true, true. Jadi ini sama dengan ini ya."
+    },
+    {
+      "start_relatif": 124.0,
+      "end_relatif": 135.0,
+      "start_absolut": 374.0,
+      "end_absolut": 385.0,
+      "teks": "Berikutnya yang ke-6 ya false, true, false, false, false, true, false, false. Jadi diwakili oleh baris yang ke-3."
+    },
+    {
+      "start_relatif": 135.0,
+      "end_relatif": 138.0,
+      "start_absolut": 385.0,
+      "end_absolut": 388.0,
+      "teks": "Sekarang yang terakhir"
+    }
+  ]
+}

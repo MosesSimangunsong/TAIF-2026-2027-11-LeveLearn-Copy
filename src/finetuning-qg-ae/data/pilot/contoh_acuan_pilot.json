@@ -1,0 +1,115 @@
+{
+  "segment_id": "pilot_bdd_01_s001",
+  "annotation_status": "diperiksa",
+  "pemeriksa": "Moses",
+  "versi_draf": 2,
+  "catatan": "Draf disusun AI dari frame F001-F027 dan transkrip terkoreksi, direvisi (v2) setelah tinjauan di response_json.md. Sudah diperiksa dan disetujui oleh pemeriksa (lihat field pemeriksa).",
+  "qg": {
+    "schema_version": "qg-0.1",
+    "status": "ok",
+    "questions": [
+      {
+        "id": "q1",
+        "concept": "makna tanda * pada tabel kebenaran ringkas",
+        "stimulus": "Tabel kebenaran ringkas untuk p ∨ (q ∧ r) (T = benar, F = salah):\np | q | r | p ∨ (q ∧ r)\nT | * | * | T",
+        "stem": "Apa arti tanda * pada kolom q dan r di baris tersebut?",
+        "options": {
+          "A": "q dan r masing-masing boleh T atau F, dan hasilnya tetap T.",
+          "B": "q dan r keduanya harus T, kombinasi nilai yang lain tidak berlaku.",
+          "C": "Nilai q dan r tidak diketahui, sehingga hasil rumus tidak dapat ditentukan.",
+          "D": "q dan r harus berbeda, yaitu satu bernilai T dan satu bernilai F."
+        },
+        "answer_key": "A",
+        "evidence_ids": ["F001", "F027", "T006"]
+      },
+      {
+        "id": "q2",
+        "concept": "menentukan baris ringkas dari dua baris tabel kebenaran",
+        "stimulus": "Dua baris tabel kebenaran p ∨ (q ∧ r) (T = benar, F = salah):\nNo | p | q | r | p ∨ (q ∧ r)\n1 | T | T | T | T\n2 | T | T | F | T",
+        "stem": "Baris ringkas manakah yang mewakili tepat kedua baris tersebut, tidak lebih dan tidak kurang?",
+        "options": {
+          "A": "p = T, q = *, r = T, hasil T",
+          "B": "p = T, q = T, r = F, hasil T",
+          "C": "p = T, q = *, r = *, hasil T",
+          "D": "p = T, q = T, r = *, hasil T"
+        },
+        "answer_key": "D",
+        "evidence_ids": ["F001", "T004", "T005", "T006"]
+      },
+      {
+        "id": "q3",
+        "concept": "syarat sahnya penggabungan baris tabel kebenaran",
+        "stimulus": "Dua baris tabel kebenaran p ∨ (q ∧ r) (T = benar, F = salah):\nNo | p | q | r | p ∨ (q ∧ r)\n5 | F | T | T | T\n6 | F | T | F | F",
+        "stem": "Kedua baris akan digabung menjadi satu baris ringkas p = F, q = T, r = *. Manakah pernyataan yang benar?",
+        "options": {
+          "A": "Sah, karena p dan q bernilai sama pada kedua baris sehingga r boleh diganti *.",
+          "B": "Tidak sah, karena hasilnya berbeda: T saat r = T dan F saat r = F.",
+          "C": "Sah, karena p = F membuat hasil rumus selalu F pada kedua baris.",
+          "D": "Tidak sah, karena nilai q berbeda pada kedua baris sehingga tidak bisa disatukan."
+        },
+        "answer_key": "B",
+        "evidence_ids": ["F001", "T013", "T014"]
+      }
+    ],
+    "issue": null
+  },
+  "ae": [
+    {
+      "schema_version": "ae-0.1",
+      "status": "ok",
+      "question_id": "q1",
+      "principle": "Tanda * pada tabel ringkas berarti variabel itu boleh bernilai T atau F. Satu baris ringkas berlaku bila semua kombinasi nilai yang diwakili tanda * menghasilkan nilai yang sama pada kolom hasil. Disjungsi p ∨ X bernilai T bila p bernilai T atau X bernilai T.",
+      "steps": [
+        {"order": 1, "statement": "Pada baris ringkas, p = T, sehingga rumusnya menjadi T ∨ (q ∧ r)."},
+        {"order": 2, "statement": "Disjungsi yang salah satu operandnya T bernilai T, apa pun nilai q ∧ r. Jadi nilai q dan r tidak memengaruhi hasil."},
+        {"order": 3, "statement": "Keempat kombinasi (q, r) = (T,T), (T,F), (F,T), (F,F) semuanya menghasilkan T, sehingga seluruhnya dapat diwakili oleh tanda *."}
+      ],
+      "conclusion": "Opsi A benar: * berarti q dan r masing-masing boleh T atau F, dan hasilnya tetap T.",
+      "distractor_explanations": [
+        {"option_id": "B", "reason": "Salah karena q dan r tidak harus T. Dengan p = T, q = F, r = F (baris 4 tabel asli) hasilnya juga T, jadi kombinasi lain tetap berlaku."},
+        {"option_id": "C", "reason": "Salah karena * bukan nilai yang tidak diketahui. Seluruh kombinasi yang diwakili * sudah diperiksa dan menghasilkan T, sehingga hasilnya dapat ditentukan, yaitu T."},
+        {"option_id": "D", "reason": "Salah karena q dan r tidak harus berbeda. Dengan p = T, q = T, r = T (baris 1 tabel asli) hasilnya juga T."}
+      ],
+      "evidence_ids": ["F001", "T006"],
+      "issue": null
+    },
+    {
+      "schema_version": "ae-0.1",
+      "status": "ok",
+      "question_id": "q2",
+      "principle": "Satu baris ringkas mewakili semua kombinasi nilai yang diwakili tanda *, dan kombinasi itu harus memberi hasil yang sama. Variabel yang nilainya sama pada kedua baris tetap ditulis nilainya; hanya variabel yang berbeda yang diganti *.",
+      "steps": [
+        {"order": 1, "statement": "Bandingkan kedua baris: p = T dan q = T pada keduanya, sedangkan r = T pada baris 1 dan r = F pada baris 2."},
+        {"order": 2, "statement": "Hasil kedua baris sama, yaitu T. Karena itu satu-satunya variabel yang berbeda, yaitu r, dapat diganti *."},
+        {"order": 3, "statement": "Baris ringkasnya adalah p = T, q = T, r = *, hasil T. Baris ini mewakili tepat dua kombinasi, yaitu (T,T,T) dan (T,T,F)."}
+      ],
+      "conclusion": "Opsi D benar: p = T, q = T, r = *, hasil T mewakili tepat baris 1 dan 2.",
+      "distractor_explanations": [
+        {"option_id": "A", "reason": "Salah karena q diganti * padahal q bernilai T pada kedua baris. Baris ini mewakili (T,T,T) dan (T,F,T), sehingga mencakup kombinasi yang bukan baris 2."},
+        {"option_id": "B", "reason": "Salah karena hanya mewakili baris 2 (T,T,F); baris 1 tidak terwakili."},
+        {"option_id": "C", "reason": "Salah karena dua tanda * mewakili empat kombinasi (baris 1–4), padahal soal meminta tepat dua baris. Hasilnya memang T untuk keempatnya, tetapi cakupannya lebih luas dari kedua baris itu."}
+      ],
+      "evidence_ids": ["F001", "T004", "T005", "T006"],
+      "issue": null
+    },
+    {
+      "schema_version": "ae-0.1",
+      "status": "ok",
+      "question_id": "q3",
+      "principle": "Dua baris tabel kebenaran hanya sah digabung dengan tanda * bila semua kombinasi yang diwakili * menghasilkan hasil yang sama. Kesamaan nilai variabel lain saja tidak cukup; kolom hasil juga harus sama. Bila p = F, nilai p ∨ (q ∧ r) ditentukan oleh q ∧ r.",
+      "steps": [
+        {"order": 1, "statement": "Pada baris 5 dan 6, p = F dan q = T, sehingga rumusnya menjadi F ∨ (T ∧ r), yaitu sama dengan nilai r."},
+        {"order": 2, "statement": "Pada baris 5, r = T sehingga hasilnya T. Pada baris 6, r = F sehingga hasilnya F."},
+        {"order": 3, "statement": "Kedua kombinasi yang diwakili r = * menghasilkan hasil berbeda (T dan F), jadi syarat hasil yang sama tidak terpenuhi. Penggabungan tidak sah, dan keduanya tetap ditulis sebagai dua baris terpisah (baris 2 dan 3 pada tabel ringkas)."}
+      ],
+      "conclusion": "Opsi B benar: penggabungan tidak sah karena hasilnya berbeda, yaitu T saat r = T dan F saat r = F.",
+      "distractor_explanations": [
+        {"option_id": "A", "reason": "Salah karena kesamaan p dan q saja tidak cukup. Penggabungan hanya sah bila hasilnya juga sama, sedangkan hasil baris 5 adalah T dan baris 6 adalah F."},
+        {"option_id": "C", "reason": "Salah karena p = F tidak membuat hasil selalu F. Pada baris 5 (F, T, T) hasilnya T karena q ∧ r bernilai T."},
+        {"option_id": "D", "reason": "Salah karena nilai q sama pada kedua baris, yaitu T. Yang berbeda adalah nilai r dan hasilnya."}
+      ],
+      "evidence_ids": ["F001", "T013", "T014"],
+      "issue": null
+    }
+  ]
+}

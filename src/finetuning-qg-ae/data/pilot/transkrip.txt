@@ -1,0 +1,15 @@
+[   0.0-  10.0] lebih sederhana, lebih simple. Bagaimana caranya? Kita akan melihat sama-sama. Yang pertama kita akan
+[  10.0-  20.0] mereduksi empat baris pertama ya. Dari baris satu sampai empat itu akan kita reduksi ya
+[  20.0-  28.0] menjadi tabel seperti ini kemudian jadi tabel yang seperti ini. Yang pertama kita lihat adalah baris
+[  28.0-  39.0] satu dan dua. Jadi kalau kita perhatikan di sini, di baris satu dan dua, P dan Q nya itu sama-sama dengan
+[  39.0-  45.0] true ya, P dan Q sama-sama true. Tetapi R nya disitu ada nilai true dan false. Jadi kita
+[  45.0-  61.0] lambangkan dengan star. Jadi star ini menggambarkan true dan false seperti ini. Ini adalah jokernya. Dan itu menghasilkan nilai true.
+[  61.0-  69.0] Berikutnya kita lihat baris tiga dan empat. Baris tiga dan empat kalau kita lihat P nya true kemudian
+[  69.0-  78.0] kemudian Q nya adalah false. Dan R nya sama true dan false dan dia menghasilkan true. Jadi empat baris pertama ini
+[  78.0-  88.0] kita sudah bisa gambarkan jadi tabel yang ini ya. Berikutnya ini kita reduksi lagi ya. Di situ kita lihat nilai
+[  88.0-  95.0] P nya true dan Q nya ada nilai true dan false. Tetapi dia tetap menghasilkan nilai yang sama.
+[  95.0- 104.0] Sehingga bisa kita reduksi menjadi satu baris seperti ini. Ya, true, star, star, true. Ini mewakili empat baris pertama.
+[ 104.0- 113.0] Dan kemudian ini kita pindahkan ke sini. Berikutnya adalah yang kelima. Yang kelima itu menjadi dua di sini ya.
+[ 113.0- 124.0] false, true, true, true, false, true, true. Jadi ini sama dengan ini ya.
+[ 124.0- 135.0] Berikutnya yang ke-6 ya false, true, false, false, false, true, false, false. Jadi diwakili oleh baris yang ke-3.
+[ 135.0- 138.0] Sekarang yang terakhir

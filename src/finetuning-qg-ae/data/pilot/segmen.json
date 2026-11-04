@@ -1,0 +1,276 @@
+{
+  "video_id": "pilot_bdd_01",
+  "segment_id": "pilot_bdd_01_s001",
+  "source_group_id": "pilot_bdd_source_01",
+  "source_file": "Data/Pilot/segmen_0410_0627.mp4",
+  "start_seconds": 250,
+  "end_seconds": 387,
+  "frames": [
+    {
+      "id": "F001",
+      "path": "Data/Pilot/frames/frame_001.jpg",
+      "t_rel": 0,
+      "t_abs": 250
+    },
+    {
+      "id": "F002",
+      "path": "Data/Pilot/frames/frame_002.jpg",
+      "t_rel": 5,
+      "t_abs": 255
+    },
+    {
+      "id": "F003",
+      "path": "Data/Pilot/frames/frame_003.jpg",
+      "t_rel": 10,
+      "t_abs": 260
+    },
+    {
+      "id": "F004",
+      "path": "Data/Pilot/frames/frame_004.jpg",
+      "t_rel": 15,
+      "t_abs": 265
+    },
+    {
+      "id": "F005",
+      "path": "Data/Pilot/frames/frame_005.jpg",
+      "t_rel": 20,
+      "t_abs": 270
+    },
+    {
+      "id": "F006",
+      "path": "Data/Pilot/frames/frame_006.jpg",
+      "t_rel": 25,
+      "t_abs": 275
+    },
+    {
+      "id": "F007",
+      "path": "Data/Pilot/frames/frame_007.jpg",
+      "t_rel": 30,
+      "t_abs": 280
+    },
+    {
+      "id": "F008",
+      "path": "Data/Pilot/frames/frame_008.jpg",
+      "t_rel": 35,
+      "t_abs": 285
+    },
+    {
+      "id": "F009",
+      "path": "Data/Pilot/frames/frame_009.jpg",
+      "t_rel": 40,
+      "t_abs": 290
+    },
+    {
+      "id": "F010",
+      "path": "Data/Pilot/frames/frame_010.jpg",
+      "t_rel": 45,
+      "t_abs": 295
+    },
+    {
+      "id": "F011",
+      "path": "Data/Pilot/frames/frame_011.jpg",
+      "t_rel": 50,
+      "t_abs": 300
+    },
+    {
+      "id": "F012",
+      "path": "Data/Pilot/frames/frame_012.jpg",
+      "t_rel": 55,
+      "t_abs": 305
+    },
+    {
+      "id": "F013",
+      "path": "Data/Pilot/frames/frame_013.jpg",
+      "t_rel": 60,
+      "t_abs": 310
+    },
+    {
+      "id": "F014",
+      "path": "Data/Pilot/frames/frame_014.jpg",
+      "t_rel": 65,
+      "t_abs": 315
+    },
+    {
+      "id": "F015",
+      "path": "Data/Pilot/frames/frame_015.jpg",
+      "t_rel": 70,
+      "t_abs": 320
+    },
+    {
+      "id": "F016",
+      "path": "Data/Pilot/frames/frame_016.jpg",
+      "t_rel": 75,
+      "t_abs": 325
+    },
+    {
+      "id": "F017",
+      "path": "Data/Pilot/frames/frame_017.jpg",
+      "t_rel": 80,
+      "t_abs": 330
+    },
+    {
+      "id": "F018",
+      "path": "Data/Pilot/frames/frame_018.jpg",
+      "t_rel": 85,
+      "t_abs": 335
+    },
+    {
+      "id": "F019",
+      "path": "Data/Pilot/frames/frame_019.jpg",
+      "t_rel": 90,
+      "t_abs": 340
+    },
+    {
+      "id": "F020",
+      "path": "Data/Pilot/frames/frame_020.jpg",
+      "t_rel": 95,
+      "t_abs": 345
+    },
+    {
+      "id": "F021",
+      "path": "Data/Pilot/frames/frame_021.jpg",
+      "t_rel": 100,
+      "t_abs": 350
+    },
+    {
+      "id": "F022",
+      "path": "Data/Pilot/frames/frame_022.jpg",
+      "t_rel": 105,
+      "t_abs": 355
+    },
+    {
+      "id": "F023",
+      "path": "Data/Pilot/frames/frame_023.jpg",
+      "t_rel": 110,
+      "t_abs": 360
+    },
+    {
+      "id": "F024",
+      "path": "Data/Pilot/frames/frame_024.jpg",
+      "t_rel": 115,
+      "t_abs": 365
+    },
+    {
+      "id": "F025",
+      "path": "Data/Pilot/frames/frame_025.jpg",
+      "t_rel": 120,
+      "t_abs": 370
+    },
+    {
+      "id": "F026",
+      "path": "Data/Pilot/frames/frame_026.jpg",
+      "t_rel": 125,
+      "t_abs": 375
+    },
+    {
+      "id": "F027",
+      "path": "Data/Pilot/frames/frame_027.jpg",
+      "t_rel": 130,
+      "t_abs": 380
+    }
+  ],
+  "frame_sampling": {
+    "method": "fps",
+    "value": "1/5",
+    "tool": "ffmpeg"
+  },
+  "transcript": {
+    "asr_model": "faster-whisper small (cpu)",
+    "language": "id",
+    "status": "diperiksa",
+    "catatan": "dikoreksi manual oleh pengguna",
+    "segments": [
+      {
+        "id": "T001",
+        "t_rel_start": 0.0,
+        "t_rel_end": 10.0,
+        "text": "lebih sederhana, lebih simple. Bagaimana caranya? Kita akan melihat sama-sama. Yang pertama kita akan"
+      },
+      {
+        "id": "T002",
+        "t_rel_start": 10.0,
+        "t_rel_end": 20.0,
+        "text": "mereduksi empat baris pertama ya. Dari baris satu sampai empat itu akan kita reduksi ya"
+      },
+      {
+        "id": "T003",
+        "t_rel_start": 20.0,
+        "t_rel_end": 28.0,
+        "text": "menjadi tabel seperti ini kemudian jadi tabel yang seperti ini. Yang pertama kita lihat adalah baris"
+      },
+      {
+        "id": "T004",
+        "t_rel_start": 28.0,
+        "t_rel_end": 39.0,
+        "text": "satu dan dua. Jadi kalau kita perhatikan di sini, di baris satu dan dua, P dan Q nya itu sama-sama dengan"
+      },
+      {
+        "id": "T005",
+        "t_rel_start": 39.0,
+        "t_rel_end": 45.0,
+        "text": "true ya, P dan Q sama-sama true. Tetapi R nya disitu ada nilai true dan false. Jadi kita"
+      },
+      {
+        "id": "T006",
+        "t_rel_start": 45.0,
+        "t_rel_end": 61.0,
+        "text": "lambangkan dengan star. Jadi star ini menggambarkan true dan false seperti ini. Ini adalah jokernya. Dan itu menghasilkan nilai true."
+      },
+      {
+        "id": "T007",
+        "t_rel_start": 61.0,
+        "t_rel_end": 69.0,
+        "text": "Berikutnya kita lihat baris tiga dan empat. Baris tiga dan empat kalau kita lihat P nya true kemudian"
+      },
+      {
+        "id": "T008",
+        "t_rel_start": 69.0,
+        "t_rel_end": 78.0,
+        "text": "kemudian Q nya adalah false. Dan R nya sama true dan false dan dia menghasilkan true. Jadi empat baris pertama ini"
+      },
+      {
+        "id": "T009",
+        "t_rel_start": 78.0,
+        "t_rel_end": 88.0,
+        "text": "kita sudah bisa gambarkan jadi tabel yang ini ya. Berikutnya ini kita reduksi lagi ya. Di situ kita lihat nilai"
+      },
+      {
+        "id": "T010",
+        "t_rel_start": 88.0,
+        "t_rel_end": 95.0,
+        "text": "P nya true dan Q nya ada nilai true dan false. Tetapi dia tetap menghasilkan nilai yang sama."
+      },
+      {
+        "id": "T011",
+        "t_rel_start": 95.0,
+        "t_rel_end": 104.0,
+        "text": "Sehingga bisa kita reduksi menjadi satu baris seperti ini. Ya, true, star, star, true. Ini mewakili empat baris pertama."
+      },
+      {
+        "id": "T012",
+        "t_rel_start": 104.0,
+        "t_rel_end": 113.0,
+        "text": "Dan kemudian ini kita pindahkan ke sini. Berikutnya adalah yang kelima. Yang kelima itu menjadi dua di sini ya."
+      },
+      {
+        "id": "T013",
+        "t_rel_start": 113.0,
+        "t_rel_end": 124.0,
+        "text": "false, true, true, true, false, true, true. Jadi ini sama dengan ini ya."
+      },
+      {
+        "id": "T014",
+        "t_rel_start": 124.0,
+        "t_rel_end": 135.0,
+        "text": "Berikutnya yang ke-6 ya false, true, false, false, false, true, false, false. Jadi diwakili oleh baris yang ke-3."
+      },
+      {
+        "id": "T015",
+        "t_rel_start": 135.0,
+        "t_rel_end": 138.0,
+        "text": "Sekarang yang terakhir"
+      }
+    ]
+  },
+  "ocr": null
+}
