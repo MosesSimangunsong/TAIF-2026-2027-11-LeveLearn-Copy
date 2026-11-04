@@ -17,7 +17,7 @@ Penelitian ini membangkitkan soal pilihan ganda (*Question Generation*, QG) bese
 | Peran | Nama |
 | --- | --- |
 | Pembimbing | Ranty Deviana Siahaan, S.Kom., M.Eng. |
-| Pembimbing pendamping | Romasi Gohanna Sibarani, S.Kom., M.Eng. |
+| Pembimbing | Romasi Gohanna Sibarani, S.Kom., M.Eng. |
 
 ## Struktur repositori
 
