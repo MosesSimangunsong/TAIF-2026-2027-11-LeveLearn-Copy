@@ -218,3 +218,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==================== Proyek TA LeveLearn ====================
+
+# Pengecualian: aturan template Python di atas ikut mengenai aplikasi LeveLearn
+!src/levelearn/Mobile-LeveLearn-main/Mobile-LeveLearn-main/lib/
+!src/levelearn/Mobile-LeveLearn-main/Mobile-LeveLearn-main/windows/runner/*.manifest
+!src/levelearn/FrontendWeb-LeveLearn-main/FrontendWeb-LeveLearn-main/src/images/cover/
+
+# Bobot model dan artefak training (adapter 160 MB > batas 100 MB GitHub; simpan di Drive)
+Model/
+model/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.zip
+src/finetuning-qg-ae/runs/**/adapter*/
+src/finetuning-qg-ae/runs/**/checkpoint-*/
+src/finetuning-qg-ae/runs/**/processor/
+
+# Video (potongan YouTube berhak cipta; tidak ikut ke repo)
+*.mp4
+
+# Data lokal dan unggahan pengguna aplikasi LeveLearn
+*.db
+src/levelearn/Backend-LeveLearn-main/Backend-LeveLearn-main/images/
+src/levelearn/Backend-LeveLearn-main/Backend-LeveLearn-main/public/uploads/
+
+# Konteks dan skill Claude Code (hanya lokal, tidak ke repo official)
+.claude/
