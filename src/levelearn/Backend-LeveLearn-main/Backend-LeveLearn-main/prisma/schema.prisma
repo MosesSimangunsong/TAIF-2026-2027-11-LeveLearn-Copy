@@ -1,0 +1,354 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int     @id @default(autoincrement())
+  username     String  @unique
+  password     String
+  name         String
+  role         Role
+  studentId    String?
+  points       Int?    @default(0)
+  totalCourses Int?    @default(0)
+  badges       Int?    @default(0)
+  equippedFrameId   Int?
+  posts         Post[]
+  likes           Like[]
+  comments        Comment[]
+
+  streak          Int                  @default(0)
+  lastInteraction DateTime?
+  activityLogs    UserActivityLog[]
+  adaptiveProfile UserAdaptiveProfile?
+
+  instructorId      String?
+  instructorCourses Int?
+  image             String?  @default("")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  enrolledCourses UserCourse[]
+  chapterProgress UserChapter[]
+  userBadges      UserBadge[]
+  userTrades      UserTrade[]
+  userChallenges  UserChallenge[]
+
+  @@map("users")
+}
+
+enum Role {
+  STUDENT
+  INSTRUCTOR
+  ADMIN
+}
+
+model Course {
+  id          Int      @id @default(autoincrement())
+  code        String
+  name        String
+  description String   @db.Text
+  image       String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  chapters    Chapter[]
+  enrollments UserCourse[]
+  badges      Badge[]
+
+  @@map("courses")
+}
+
+model UserCourse {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  courseId       Int
+  progress       Int      @default(0)
+  currentChapter Int      @default(1)
+  isCompleted    Boolean  @default(false)
+  timeStarted    DateTime @default(now())
+  timeFinished   DateTime @default(now())
+  enrolledAt     DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@index([userId])
+  @@index([courseId])
+  @@map("user_courses")
+}
+
+model Chapter {
+  id           Int      @id @default(autoincrement())
+  name         String
+  description  String
+  level        Int
+  courseId     Int
+  isCheckpoint Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  course       Course        @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  materials    Material[]
+  assessments  Assessment[]
+  assignments  Assignment[]
+  userProgress UserChapter[]
+  badges       Badge[]
+
+  @@index([courseId])
+  @@map("chapters")
+}
+
+model Material {
+  id        Int      @id @default(autoincrement())
+  chapterId Int
+  name      String
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  chapter Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@index([chapterId])
+  @@map("materials")
+}
+
+model Assessment {
+  id          Int      @id @default(autoincrement())
+  chapterId   Int
+  instruction String   @db.Text
+  questions   Json?
+  answers     Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  chapter Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@index([chapterId])
+  @@map("assessments")
+}
+
+model Assignment {
+  id          Int      @id @default(autoincrement())
+  chapterId   Int
+  instruction String   @db.Text
+  fileUrl     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  chapter Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@index([chapterId])
+  @@map("assignments")
+}
+
+model UserChapter {
+  id                 Int      @id @default(autoincrement())
+  userId             Int
+  chapterId          Int
+  isStarted          Boolean  @default(false)
+  isCompleted        Boolean  @default(false)
+  materialDone       Boolean  @default(false)
+  assessmentDone     Boolean  @default(false)
+  assignmentDone     Boolean  @default(false)
+  
+  assessmentAnswer   Json?
+  assessmentGrade    Int      @default(0)
+  
+  submission         String?  
+  submissionHistory  Json?    
+  
+  timeStarted        DateTime @default(now())
+  timeFinished       DateTime @default(now())
+  
+  assignmentScore    Int      @default(0)
+  assignmentFeedback String   @default("")
+  
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapter Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([chapterId])
+  @@map("user_chapters")
+}
+
+model Badge {
+  id        Int       @id @default(autoincrement())
+  name      String
+  type      BadgeType
+  image     String?
+  courseId  Int
+  chapterId Int
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  course     Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  chapter    Chapter     @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  userBadges UserBadge[]
+
+  @@unique([courseId, chapterId, type])
+  @@index([courseId])
+  @@index([chapterId])
+  @@map("badges")
+}
+
+enum BadgeType {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCE
+}
+
+model UserBadge {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  badgeId     Int
+  isPurchased Boolean  @default(false) 
+  awardedAt   DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([badgeId])
+  @@map("user_badges")
+}
+
+model Trade {
+  id                Int           @id @default(autoincrement())
+  title             String
+  image             String        
+  description       String        @db.Text
+  category          String        @default("REWARD") 
+  requiredBadgeType BadgeType?    
+  priceInPoints     Int           @default(0)  
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  userTrades        UserTrade[]
+
+  @@map("trades")
+}
+
+model UserTrade {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  tradeId     Int
+  
+  isEquipped  Boolean  @default(false)  
+  purchasedAt DateTime @default(now())
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trade Trade @relation(fields: [tradeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tradeId]) 
+  @@index([userId])
+  @@index([tradeId])
+  @@map("user_trades")
+}
+
+
+model Challenge {
+  id          Int           @id @default(autoincrement())
+  title       String
+  description String
+  goal        Int
+  rewardPoint Int
+  type        ChallengeType 
+  createdAt   DateTime      @default(now())
+
+  @@map("challenges")
+}
+
+enum ChallengeType {
+  DAILY_LOGIN
+  COMPLETE_CHAPTER
+  FINISH_ASSESSMENT
+}
+
+model UserChallenge {
+  id              Int      @id @default(autoincrement())
+  userId          Int
+  challengeId     Int
+  currentProgress Int      @default(0)
+  isCompleted     Boolean  @default(false)
+  isClaimed       Boolean  @default(false)
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, challengeId])
+  @@map("user_challenges")
+}
+
+model UserActivityLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  type      String 
+  value     Float 
+  createdAt DateTime @default(now())
+  metadata  Json?
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@map("user_activity_logs")
+  @@index([userId])
+}
+
+model UserAdaptiveProfile {
+  id             Int      @id @default(autoincrement())
+  userId         Int      @unique
+  currentCluster String   
+  confidence     Float    
+
+  achieverIndex   Float   @default(0) 
+  freeSpiritIndex Float   @default(0) 
+  playerIndex     Float   @default(0) 
+  disruptorIndex  Float   @default(0) 
+
+  lastUpdated    DateTime @default(now()) @updatedAt
+  user           User     @relation(fields: [userId], references: [id])
+
+  @@map("user_adaptive_profiles")
+  @@index([userId])
+}
+
+model Post {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String?   @db.Text
+  link      String?
+  fileUrl   String?
+  fileName  String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  
+  likes     Like[]
+  comments  Comment[]
+}
+
+model Like {
+  id     Int  @id @default(autoincrement())
+  postId Int
+  userId Int
+  post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId]) 
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  postId    Int
+  userId    Int
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
