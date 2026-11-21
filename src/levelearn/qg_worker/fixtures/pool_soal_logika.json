@@ -1,0 +1,291 @@
+{
+  "keterangan": "Fixture mode tiruan (LV-008). Setiap butir: soal QG (format ADR-0015 tanpa id/evidence_ids; keduanya diisi worker sesuai segmen) dan pembahasan AE-nya. Soal disusun manual untuk uji alur, bukan keluaran model.",
+  "butir": [
+    {
+      "key": "modus_ponens",
+      "qg": {
+        "concept": "modus ponens",
+        "stimulus": "Premis 1: p → q\nPremis 2: p",
+        "stem": "Berdasarkan kedua premis tersebut, kesimpulan yang sah adalah …",
+        "options": {"A": "q", "B": "¬p", "C": "¬q", "D": "q → p"},
+        "answer_key": "A"
+      },
+      "ae": {
+        "principle": "Modus ponens: dari p → q dan p dapat disimpulkan q.",
+        "steps": [
+          {"order": 1, "statement": "Premis 1 menyatakan implikasi p → q."},
+          {"order": 2, "statement": "Premis 2 menyatakan anteseden p bernilai benar."},
+          {"order": 3, "statement": "Dengan modus ponens, konsekuen q dapat disimpulkan."}
+        ],
+        "conclusion": "Jadi kesimpulan yang sah adalah q (opsi A).",
+        "distractor_explanations": [
+          {"option_id": "B", "reason": "¬p bertentangan dengan Premis 2 yang menyatakan p benar."},
+          {"option_id": "C", "reason": "¬q justru bertentangan dengan hasil modus ponens; dari p → q dan p, q harus benar."},
+          {"option_id": "D", "reason": "q → p adalah konvers dari p → q dan tidak ekuivalen dengannya, jadi tidak dapat disimpulkan."}
+        ]
+      }
+    },
+    {
+      "key": "modus_tollens",
+      "qg": {
+        "concept": "modus tollens",
+        "stimulus": "Premis 1: p → q\nPremis 2: ¬q",
+        "stem": "Kesimpulan yang sah dari kedua premis tersebut adalah …",
+        "options": {"A": "p", "B": "¬p", "C": "q", "D": "p ∧ ¬q"},
+        "answer_key": "B"
+      },
+      "ae": {
+        "principle": "Modus tollens: dari p → q dan ¬q dapat disimpulkan ¬p.",
+        "steps": [
+          {"order": 1, "statement": "Premis 1 menyatakan p → q."},
+          {"order": 2, "statement": "Premis 2 menyatakan konsekuen q salah (¬q)."},
+          {"order": 3, "statement": "Jika p benar, q harus benar; karena q salah, p tidak mungkin benar, sehingga ¬p."}
+        ],
+        "conclusion": "Jadi kesimpulan yang sah adalah ¬p (opsi B).",
+        "distractor_explanations": [
+          {"option_id": "A", "reason": "Jika p benar, maka dengan p → q diperoleh q, bertentangan dengan Premis 2 (¬q)."},
+          {"option_id": "C", "reason": "q bertentangan langsung dengan Premis 2 yang menyatakan ¬q."},
+          {"option_id": "D", "reason": "p ∧ ¬q adalah negasi dari p → q, sehingga bertentangan dengan Premis 1."}
+        ]
+      }
+    },
+    {
+      "key": "kontraposisi",
+      "qg": {
+        "concept": "kontraposisi implikasi",
+        "stimulus": "",
+        "stem": "Pernyataan manakah yang ekuivalen secara logis dengan p → q?",
+        "options": {"A": "q → p", "B": "¬p → ¬q", "C": "¬q → ¬p", "D": "¬(p → q)"},
+        "answer_key": "C"
+      },
+      "ae": {
+        "principle": "Sebuah implikasi selalu ekuivalen dengan kontraposisinya: p → q ≡ ¬q → ¬p.",
+        "steps": [
+          {"order": 1, "statement": "p → q ≡ ¬p ∨ q (ekuivalensi implikasi)."},
+          {"order": 2, "statement": "¬q → ¬p ≡ ¬¬q ∨ ¬p ≡ q ∨ ¬p."},
+          {"order": 3, "statement": "Karena disjungsi komutatif, q ∨ ¬p ≡ ¬p ∨ q, jadi keduanya ekuivalen."}
+        ],
+        "conclusion": "Jadi ¬q → ¬p (opsi C) ekuivalen dengan p → q.",
+        "distractor_explanations": [
+          {"option_id": "A", "reason": "q → p adalah konvers; bila p = F dan q = T, p → q bernilai T tetapi q → p bernilai F."},
+          {"option_id": "B", "reason": "¬p → ¬q adalah invers; bila p = F dan q = T, p → q bernilai T tetapi ¬p → ¬q bernilai F."},
+          {"option_id": "D", "reason": "¬(p → q) adalah negasi, nilainya selalu berlawanan dengan p → q."}
+        ]
+      }
+    },
+    {
+      "key": "tabel_implikasi",
+      "qg": {
+        "concept": "nilai kebenaran implikasi",
+        "stimulus": "",
+        "stem": "Implikasi p → q bernilai F (salah) tepat ketika …",
+        "options": {"A": "p = F, q = T", "B": "p = F, q = F", "C": "p = T, q = T", "D": "p = T, q = F"},
+        "answer_key": "D"
+      },
+      "ae": {
+        "principle": "Implikasi p → q hanya bernilai F bila anteseden benar dan konsekuen salah.",
+        "steps": [
+          {"order": 1, "statement": "Tuliskan keempat kombinasi nilai p dan q."},
+          {"order": 2, "statement": "Untuk p = F, p → q bernilai T apa pun nilai q."},
+          {"order": 3, "statement": "Untuk p = T, p → q bernilai T bila q = T dan F bila q = F."}
+        ],
+        "conclusion": "Jadi p → q bernilai F tepat ketika p = T dan q = F (opsi D).",
+        "distractor_explanations": [
+          {"option_id": "A", "reason": "Untuk p = F, q = T anteseden salah sehingga implikasi bernilai T."},
+          {"option_id": "B", "reason": "Untuk p = F, q = F anteseden salah sehingga implikasi bernilai T."},
+          {"option_id": "C", "reason": "Untuk p = T, q = T konsekuen benar sehingga implikasi bernilai T."}
+        ]
+      }
+    },
+    {
+      "key": "de_morgan",
+      "qg": {
+        "concept": "hukum De Morgan",
+        "stimulus": "",
+        "stem": "Bentuk yang ekuivalen dengan ¬(p ∧ q) adalah …",
+        "options": {"A": "¬p ∧ ¬q", "B": "¬p ∨ ¬q", "C": "p ∨ q", "D": "¬p ∨ q"},
+        "answer_key": "B"
+      },
+      "ae": {
+        "principle": "Hukum De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q.",
+        "steps": [
+          {"order": 1, "statement": "¬(p ∧ q) bernilai T bila p ∧ q bernilai F, yaitu bila paling sedikit satu dari p, q bernilai F."},
+          {"order": 2, "statement": "\"Paling sedikit satu dari p, q bernilai F\" sama dengan ¬p ∨ ¬q."}
+        ],
+        "conclusion": "Jadi ¬(p ∧ q) ekuivalen dengan ¬p ∨ ¬q (opsi B).",
+        "distractor_explanations": [
+          {"option_id": "A", "reason": "¬p ∧ ¬q ekuivalen dengan ¬(p ∨ q); untuk p = T, q = F nilainya F, sedangkan ¬(p ∧ q) bernilai T."},
+          {"option_id": "C", "reason": "Untuk p = F, q = F, p ∨ q bernilai F, sedangkan ¬(p ∧ q) bernilai T."},
+          {"option_id": "D", "reason": "Untuk p = T, q = F, ¬p ∨ q bernilai F, sedangkan ¬(p ∧ q) bernilai T."}
+        ]
+      }
+    },
+    {
+      "key": "silogisme_hipotetis",
+      "qg": {
+        "concept": "silogisme hipotetis",
+        "stimulus": "Premis 1: p → q\nPremis 2: q → r",
+        "stem": "Kesimpulan yang sah dari kedua premis tersebut adalah …",
+        "options": {"A": "r → p", "B": "q → p", "C": "p → r", "D": "¬p → ¬r"},
+        "answer_key": "C"
+      },
+      "ae": {
+        "principle": "Silogisme hipotetis: dari p → q dan q → r dapat disimpulkan p → r.",
+        "steps": [
+          {"order": 1, "statement": "Andaikan p benar."},
+          {"order": 2, "statement": "Dari Premis 1 dengan modus ponens diperoleh q."},
+          {"order": 3, "statement": "Dari Premis 2 dengan modus ponens diperoleh r, sehingga p → r."}
+        ],
+        "conclusion": "Jadi kesimpulan yang sah adalah p → r (opsi C).",
+        "distractor_explanations": [
+          {"option_id": "A", "reason": "r → p adalah konvers dari kesimpulan; untuk p = F, q = F, r = T kedua premis benar tetapi r → p bernilai F."},
+          {"option_id": "B", "reason": "q → p adalah konvers Premis 1; untuk p = F, q = T, r = T kedua premis benar tetapi q → p bernilai F."},
+          {"option_id": "D", "reason": "¬p → ¬r adalah invers; untuk p = F, q = F, r = T kedua premis benar tetapi ¬p → ¬r bernilai F."}
+        ]
+      }
+    },
+    {
+      "key": "silogisme_disjungtif",
+      "qg": {
+        "concept": "silogisme disjungtif",
+        "stimulus": "Premis 1: p ∨ q\nPremis 2: ¬p",
+        "stem": "Kesimpulan yang sah dari kedua premis tersebut adalah …",
+        "options": {"A": "¬q", "B": "q", "C": "p", "D": "p ∧ q"},
+        "answer_key": "B"
+      },
+      "ae": {
+        "principle": "Silogisme disjungtif: dari p ∨ q dan ¬p dapat disimpulkan q.",
+        "steps": [
+          {"order": 1, "statement": "Premis 1: paling sedikit satu dari p, q benar."},
+          {"order": 2, "statement": "Premis 2: p salah."},
+          {"order": 3, "statement": "Maka q harus benar agar p ∨ q tetap benar."}
+        ],
+        "conclusion": "Jadi kesimpulan yang sah adalah q (opsi B).",
+        "distractor_explanations": [
+          {"option_id": "A", "reason": "Jika ¬q dan ¬p sama-sama benar, maka p ∨ q bernilai F, bertentangan dengan Premis 1."},
+          {"option_id": "C", "reason": "p bertentangan langsung dengan Premis 2 (¬p)."},
+          {"option_id": "D", "reason": "p ∧ q memuat p, yang bertentangan dengan Premis 2."}
+        ]
+      }
+    },
+    {
+      "key": "menegaskan_konsekuen",
+      "qg": {
+        "concept": "kekeliruan menegaskan konsekuen",
+        "stimulus": "Premis 1: p → q\nPremis 2: q",
+        "stem": "Pernyataan manakah yang benar tentang nilai p berdasarkan kedua premis tersebut?",
+        "options": {"A": "p pasti bernilai T", "B": "p pasti bernilai F", "C": "nilai p tidak dapat dipastikan dari kedua premis", "D": "p ∧ ¬q pasti bernilai T"},
+        "answer_key": "C"
+      },
+      "ae": {
+        "principle": "Dari p → q dan q tidak dapat disimpulkan p (kekeliruan menegaskan konsekuen).",
+        "steps": [
+          {"order": 1, "statement": "Untuk p = T, q = T kedua premis benar."},
+          {"order": 2, "statement": "Untuk p = F, q = T kedua premis juga benar."},
+          {"order": 3, "statement": "Karena kedua kemungkinan nilai p konsisten dengan premis, nilai p tidak dapat dipastikan."}
+        ],
+        "conclusion": "Jadi nilai p tidak dapat dipastikan dari kedua premis (opsi C).",
+        "distractor_explanations": [
+          {"option_id": "A", "reason": "Menyimpulkan p dari p → q dan q adalah kekeliruan; kasus p = F, q = T tetap memenuhi kedua premis."},
+          {"option_id": "B", "reason": "Kasus p = T, q = T memenuhi kedua premis, jadi p tidak pasti F."},
+          {"option_id": "D", "reason": "p ∧ ¬q memuat ¬q, yang bertentangan dengan Premis 2 (q)."}
+        ]
+      }
+    },
+    {
+      "key": "tautologi",
+      "qg": {
+        "concept": "tautologi",
+        "stimulus": "",
+        "stem": "Manakah formula berikut yang merupakan tautologi?",
+        "options": {"A": "p ∨ ¬p", "B": "p ∧ ¬p", "C": "p → ¬p", "D": "¬p"},
+        "answer_key": "A"
+      },
+      "ae": {
+        "principle": "Tautologi adalah formula yang bernilai T untuk setiap interpretasi.",
+        "steps": [
+          {"order": 1, "statement": "Untuk p = T, p ∨ ¬p = T ∨ F = T."},
+          {"order": 2, "statement": "Untuk p = F, p ∨ ¬p = F ∨ T = T."},
+          {"order": 3, "statement": "p ∨ ¬p bernilai T pada semua interpretasi."}
+        ],
+        "conclusion": "Jadi p ∨ ¬p (opsi A) adalah tautologi.",
+        "distractor_explanations": [
+          {"option_id": "B", "reason": "p ∧ ¬p bernilai F untuk setiap nilai p; formula ini kontradiksi, bukan tautologi."},
+          {"option_id": "C", "reason": "Untuk p = T, p → ¬p = T → F bernilai F, jadi tidak selalu T."},
+          {"option_id": "D", "reason": "Untuk p = T, ¬p bernilai F, jadi tidak selalu T."}
+        ]
+      }
+    },
+    {
+      "key": "ekuivalensi_implikasi",
+      "qg": {
+        "concept": "ekuivalensi implikasi dan disjungsi",
+        "stimulus": "",
+        "stem": "Formula p → q ekuivalen dengan …",
+        "options": {"A": "p ∨ ¬q", "B": "¬p ∧ q", "C": "p ∧ ¬q", "D": "¬p ∨ q"},
+        "answer_key": "D"
+      },
+      "ae": {
+        "principle": "Ekuivalensi implikasi: p → q ≡ ¬p ∨ q.",
+        "steps": [
+          {"order": 1, "statement": "p → q bernilai F hanya untuk p = T, q = F."},
+          {"order": 2, "statement": "¬p ∨ q bernilai F hanya bila ¬p = F dan q = F, yaitu p = T, q = F."},
+          {"order": 3, "statement": "Kedua formula bernilai F pada interpretasi yang sama, jadi ekuivalen."}
+        ],
+        "conclusion": "Jadi p → q ekuivalen dengan ¬p ∨ q (opsi D).",
+        "distractor_explanations": [
+          {"option_id": "A", "reason": "p ∨ ¬q ekuivalen dengan q → p (konvers); untuk p = F, q = T nilainya F, sedangkan p → q bernilai T."},
+          {"option_id": "B", "reason": "¬p ∧ q bernilai F untuk p = T, q = T, sedangkan p → q bernilai T."},
+          {"option_id": "C", "reason": "p ∧ ¬q adalah negasi dari p → q, nilainya selalu berlawanan."}
+        ]
+      }
+    },
+    {
+      "key": "biimplikasi",
+      "qg": {
+        "concept": "nilai kebenaran biimplikasi",
+        "stimulus": "",
+        "stem": "Biimplikasi p ↔ q bernilai T tepat ketika …",
+        "options": {"A": "p bernilai T dan q bernilai F", "B": "p dan q bernilai sama", "C": "p dan q bernilai berbeda", "D": "p bernilai F dan q bernilai T"},
+        "answer_key": "B"
+      },
+      "ae": {
+        "principle": "p ↔ q ≡ (p → q) ∧ (q → p), bernilai T bila p dan q bernilai sama.",
+        "steps": [
+          {"order": 1, "statement": "Untuk p = q = T atau p = q = F, kedua implikasi bernilai T, jadi p ↔ q bernilai T."},
+          {"order": 2, "statement": "Untuk p ≠ q, salah satu implikasi bernilai F, jadi p ↔ q bernilai F."}
+        ],
+        "conclusion": "Jadi p ↔ q bernilai T tepat ketika p dan q bernilai sama (opsi B).",
+        "distractor_explanations": [
+          {"option_id": "A", "reason": "Untuk p = T, q = F, implikasi p → q bernilai F sehingga p ↔ q bernilai F."},
+          {"option_id": "C", "reason": "Nilai yang berbeda justru membuat p ↔ q bernilai F."},
+          {"option_id": "D", "reason": "Untuk p = F, q = T, implikasi q → p bernilai F sehingga p ↔ q bernilai F."}
+        ]
+      }
+    },
+    {
+      "key": "negasi_implikasi",
+      "qg": {
+        "concept": "negasi implikasi",
+        "stimulus": "",
+        "stem": "Negasi dari p → q ekuivalen dengan …",
+        "options": {"A": "¬p → ¬q", "B": "¬p ∨ q", "C": "p ∧ ¬q", "D": "¬p ∧ ¬q"},
+        "answer_key": "C"
+      },
+      "ae": {
+        "principle": "¬(p → q) ≡ ¬(¬p ∨ q) ≡ p ∧ ¬q (ekuivalensi implikasi lalu De Morgan).",
+        "steps": [
+          {"order": 1, "statement": "Ubah p → q menjadi ¬p ∨ q."},
+          {"order": 2, "statement": "Dengan De Morgan, ¬(¬p ∨ q) ≡ ¬¬p ∧ ¬q."},
+          {"order": 3, "statement": "Dengan negasi ganda, ¬¬p ∧ ¬q ≡ p ∧ ¬q."}
+        ],
+        "conclusion": "Jadi negasi dari p → q ekuivalen dengan p ∧ ¬q (opsi C).",
+        "distractor_explanations": [
+          {"option_id": "A", "reason": "¬p → ¬q adalah invers, bukan negasi; untuk p = T, q = T keduanya bernilai T, padahal negasi harus F."},
+          {"option_id": "B", "reason": "¬p ∨ q ekuivalen dengan p → q itu sendiri, bukan negasinya."},
+          {"option_id": "D", "reason": "Untuk p = F, q = F, ¬p ∧ ¬q bernilai T, padahal p → q juga bernilai T sehingga negasinya F."}
+        ]
+      }
+    }
+  ]
+}

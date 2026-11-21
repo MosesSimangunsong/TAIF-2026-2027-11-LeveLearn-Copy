@@ -1,0 +1,9 @@
+# Worker LeveLearn: mode tiruan + tahap tanpa GPU. FFmpeg/ffprobe harus ada di PATH (bukan paket pip).
+requests>=2.31,<3
+# LV-011: potong pita, dHash, simpan frame
+Pillow>=10,<14
+# LV-009: ASR CPU/GPU (TRANSCRIBER=faster_whisper). Ringan (CTranslate2), aman dipasang di laptop.
+# Model Whisper (~0,5 GB untuk "small") diunduh dari Hugging Face saat pertama dipakai.
+faster-whisper>=1.2,<2
+# Tahap Qwen3.5-9B (LV-012) butuh requirements-model.txt (torch, transformers, peft, bitsandbytes);
+# pasang HANYA di mesin GPU (Colab T4), bukan di laptop.

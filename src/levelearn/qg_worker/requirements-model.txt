@@ -1,0 +1,9 @@
+# Paket tahap Qwen3.5-9B (LV-012). Pasang HANYA di mesin GPU (Colab T4):
+#   pip install -r qg_worker/requirements.txt -r qg_worker/requirements-model.txt
+# Versi = runs/pilot_02/environment.json (Colab T4, Python 3.13, CUDA 13.0) supaya inferensi
+# setara dengan training pilot. torch 2.11.0 sudah terpasang di Colab (2.11.0+cu130 memenuhi ==2.11.0).
+torch==2.11.0
+transformers==5.22.1
+peft==0.21.2
+bitsandbytes==0.50.2
+accelerate==1.15.0
