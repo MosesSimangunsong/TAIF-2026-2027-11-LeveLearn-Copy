@@ -57,7 +57,7 @@ Status pelaksanaan keenam arahan belum dapat dinyatakan selesai hanya karena per
 | K05 | Pengayaan/analogi baru boleh dengan label dan pemeriksaan | Eksplisit pengguna |
 | K06 | Soal + kunci + pembahasan berbasis video | Eksplisit pengguna; format rinci pada proposal |
 | K07 | Bukti harus berupa bagian waktu yang mendukung isi/jawaban | Eksplisit pengguna |
-| K08 | Input URL oleh pengajar/admin; review sebelum mahasiswa | Arah konsisten dalam konteks dan proposal |
+| K08 | Masukan video hanya impor berkas MP4 oleh pengajar/admin (tanpa URL dalam bentuk apa pun); review sebelum mahasiswa | Ditegaskan pengguna 19 November 2026; proposal §1.4 butir 3 dan §3.5.1. Menggantikan arah lama "input URL" |
 | K09 | Qwen-VL direncanakan fine-tuning | Eksplisit pengguna; versi/teknik final terbuka |
 | K10 | Bandingkan sebelum/sesudah, pengaruh visual, kualitas ketiga keluaran | Eksplisit pengguna 12 Oktober |
 | K11 | Nilai keluaran mentah sebelum koreksi pengajar | Eksplisit pengguna |

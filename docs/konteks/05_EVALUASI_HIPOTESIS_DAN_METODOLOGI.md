@@ -99,7 +99,7 @@ Perbedaan skor kelompok dapat dipengaruhi paket fitur dan antarmuka. Jangan meng
 
 Proposal menggunakan DSRM sebagai kerangka pengembangan artefak. Alur kerja yang dijelaskan meliputi identifikasi masalah/tujuan, kurasi/anotasi, pengembangan, demonstrasi, evaluasi, dan komunikasi. Ini penjabaran pekerjaan proyek; jangan menulisnya sebagai kutipan literal daftar tahap asli DSRM tanpa membaca sumber metodologinya. [D17]
 
-Skenario fungsi dalam rancangan mencakup URL gagal; worker gagal/permintaan berulang; struktur/waktu tidak valid; review dan persetujuan; pencegahan akses draf; label pengayaan; bukti multiinterval; putar/jeda/geser; kunci sebelum tes selesai; dan perubahan versi sumber/konten. Semua masih hasil yang diharapkan, bukan tes yang sudah lulus.
+Skenario fungsi dalam rancangan mencakup berkas unggahan tidak valid atau unggahan terputus; worker gagal/permintaan berulang; struktur/waktu tidak valid; review dan persetujuan; pencegahan akses draf; label pengayaan; bukti multiinterval; putar/jeda/geser; kunci sebelum tes selesai; dan perubahan versi sumber/konten. Semua masih hasil yang diharapkan, bukan tes yang sudah lulus.
 
 Analisis kesalahan direncanakan memisahkan ASR, pembacaan simbol, konsep, deduksi, penambahan tidak didukung, ambiguitas soal, kunci, dan temporal. Biaya/waktu mencakup prapemrosesan, inferensi, retry, komputasi, dan pemeriksaan pengajar; belum ada angka aktual.
 

@@ -93,7 +93,7 @@ Target acuan perlu diperiksa dari sumber; respons AI yang disalin tanpa verifika
 
 ## 9. Prapemrosesan dan keluaran
 
-Urutan rancangan: validasi URL/metadata → transkripsi → segmentasi penjelasan utuh → sampling frame dengan waktu → susun input tugas → inferensi → simpan respons mentah → parsing/validasi → evaluasi dan review.
+Urutan rancangan: validasi berkas unggahan/metadata → transkripsi → segmentasi penjelasan utuh → sampling frame dengan waktu → susun input tugas → inferensi → simpan respons mentah → parsing/validasi → evaluasi dan review.
 
 Kesalahan frame sampling berbeda dari kesalahan model. Jika formula penting tidak pernah masuk frame yang diberikan, model tidak dapat dinilai seolah melihatnya. Kesalahan ASR, simbol/OCR, segmentasi, dan penalaran perlu dibedakan saat analisis.
 

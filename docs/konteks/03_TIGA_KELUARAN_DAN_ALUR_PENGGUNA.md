@@ -65,8 +65,8 @@ Tombol seek yang bekerja tidak membuktikan grounding benar. Grounding yang benar
 
 Alur konseptual yang konsisten dalam diskusi adalah sebagai berikut. [D06, C12, D17]
 
-1. Dosen/admin memasukkan URL video pembelajaran.
-2. Sistem mengenali sumber dan menyiapkan transkrip, frame, segmen, dan waktu sesuai konfigurasi yang nanti dipilih.
+1. Dosen/admin mengimpor berkas video pembelajaran (MP4) melalui seret-lepas atau tombol pilih berkas. Masukan lewat URL tidak didukung.
+2. Sistem memeriksa berkas dan menyiapkan transkrip, frame, segmen, dan waktu sesuai konfigurasi yang nanti dipilih.
 3. Model menghasilkan draf materi, soal/pembahasan, dan bukti waktu.
 4. Draf mentah disimpan untuk evaluasi, bersama sumber dan konfigurasi pembangkitannya.
 5. Pengajar memeriksa, menyunting, menyetujui, atau menolak keluaran.
@@ -75,13 +75,13 @@ Alur konseptual yang konsisten dalam diskusi adalah sebagai berikut. [D06, C12, 
 
 Pemrosesan yang terjadi sebelum konten diterbitkan berbeda dari tampilan yang mengikuti video ketika mahasiswa menonton. Tidak ada keputusan bahwa model harus menghasilkan semua konten secara live saat video diputar. Proposal justru mengecualikan pemrosesan siaran langsung dari rancangan utama.
 
-Fine-tuning juga bukan proses yang diulang setiap mahasiswa memasukkan URL. Fine-tuning adalah tahap adaptasi model dalam penelitian; inferensi memakai model tersebut untuk menghasilkan keluaran.
+Fine-tuning juga bukan proses yang diulang setiap pengajar mengunggah video. Fine-tuning adalah tahap adaptasi model dalam penelitian; inferensi memakai model tersebut untuk menghasilkan keluaran.
 
 ## 6. Kebutuhan aplikasi dalam rancangan
 
 | Kebutuhan | Perilaku yang direncanakan |
 | --- | --- |
-| URL dan metadata | Sumber tidak tersedia/salah ditangani jelas |
+| Berkas dan metadata | Berkas tidak valid (format, ukuran, rusak, tanpa audio) ditolak dengan alasan jelas |
 | Status pemrosesan | Pengajar dapat mengetahui antrean, proses, selesai, atau gagal |
 | Keterkaitan keluaran | Materi, soal, dan bukti merujuk sumber dan versi yang tepat |
 | Sumber vs pengayaan | Dipisah agar asal konten tidak menyesatkan |
