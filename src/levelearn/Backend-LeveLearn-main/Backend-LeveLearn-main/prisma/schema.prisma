@@ -8,17 +8,17 @@ datasource db {
 }
 
 model User {
-  id           Int     @id @default(autoincrement())
-  username     String  @unique
-  password     String
-  name         String
-  role         Role
-  studentId    String?
-  points       Int?    @default(0)
-  totalCourses Int?    @default(0)
-  badges       Int?    @default(0)
-  equippedFrameId   Int?
-  posts         Post[]
+  id              Int       @id @default(autoincrement())
+  username        String    @unique
+  password        String
+  name            String
+  role            Role
+  studentId       String?
+  points          Int?      @default(0)
+  totalCourses    Int?      @default(0)
+  badges          Int?      @default(0)
+  equippedFrameId Int?
+  posts           Post[]
   likes           Like[]
   comments        Comment[]
 
@@ -39,6 +39,14 @@ model User {
   userTrades      UserTrade[]
   userChallenges  UserChallenge[]
 
+  // Pipeline video (LV-002)
+  uploadedVideos      VideoSource[]        @relation("VideoUploader")
+  questionEdits       QuestionVersion[]    @relation("QuestionEditor")
+  explanationEdits    ExplanationVersion[] @relation("ExplanationEditor")
+  reviewRecords       ReviewRecord[]       @relation("SlotReviewer")
+  publicationVersions PublicationVersion[] @relation("VideoPublisher")
+  practiceAttempts    PracticeAttempt[]
+
   @@map("users")
 }
 
@@ -57,9 +65,10 @@ model Course {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  chapters    Chapter[]
-  enrollments UserCourse[]
-  badges      Badge[]
+  chapters     Chapter[]
+  enrollments  UserCourse[]
+  badges       Badge[]
+  videoSources VideoSource[]
 
   @@map("courses")
 }
@@ -85,21 +94,25 @@ model UserCourse {
 }
 
 model Chapter {
-  id           Int      @id @default(autoincrement())
+  id           Int         @id @default(autoincrement())
   name         String
   description  String
   level        Int
   courseId     Int
-  isCheckpoint Int      @default(0)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  isCheckpoint Int         @default(0)
+  /// ADR-0019: REGULAR = Materi Biasa (alur lama), VIDEO = Materi Video. Tidak dapat diubah setelah dibuat.
+  type         ChapterType @default(REGULAR)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
 
-  course       Course        @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  course       Course               @relation(fields: [courseId], references: [id], onDelete: Cascade)
   materials    Material[]
   assessments  Assessment[]
   assignments  Assignment[]
   userProgress UserChapter[]
   badges       Badge[]
+  videoSources VideoSource[]
+  publications PublicationVersion[]
 
   @@index([courseId])
   @@map("chapters")
@@ -149,29 +162,29 @@ model Assignment {
 }
 
 model UserChapter {
-  id                 Int      @id @default(autoincrement())
-  userId             Int
-  chapterId          Int
-  isStarted          Boolean  @default(false)
-  isCompleted        Boolean  @default(false)
-  materialDone       Boolean  @default(false)
-  assessmentDone     Boolean  @default(false)
-  assignmentDone     Boolean  @default(false)
-  
-  assessmentAnswer   Json?
-  assessmentGrade    Int      @default(0)
-  
-  submission         String?  
-  submissionHistory  Json?    
-  
-  timeStarted        DateTime @default(now())
-  timeFinished       DateTime @default(now())
-  
-  assignmentScore    Int      @default(0)
-  assignmentFeedback String   @default("")
-  
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
+  id             Int     @id @default(autoincrement())
+  userId         Int
+  chapterId      Int
+  isStarted      Boolean @default(false)
+  isCompleted    Boolean @default(false)
+  materialDone   Boolean @default(false)
+  assessmentDone Boolean @default(false)
+  assignmentDone Boolean @default(false)
+
+  assessmentAnswer Json?
+  assessmentGrade  Int   @default(0)
+
+  submission        String?
+  submissionHistory Json?
+
+  timeStarted  DateTime @default(now())
+  timeFinished DateTime @default(now())
+
+  assignmentScore    Int    @default(0)
+  assignmentFeedback String @default("")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   chapter Chapter @relation(fields: [chapterId], references: [id], onDelete: Cascade)
@@ -211,7 +224,7 @@ model UserBadge {
   id          Int      @id @default(autoincrement())
   userId      Int
   badgeId     Int
-  isPurchased Boolean  @default(false) 
+  isPurchased Boolean  @default(false)
   awardedAt   DateTime @default(now())
 
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -223,36 +236,35 @@ model UserBadge {
 }
 
 model Trade {
-  id                Int           @id @default(autoincrement())
+  id                Int         @id @default(autoincrement())
   title             String
-  image             String        
-  description       String        @db.Text
-  category          String        @default("REWARD") 
-  requiredBadgeType BadgeType?    
-  priceInPoints     Int           @default(0)  
-  createdAt         DateTime      @default(now())
-  updatedAt         DateTime      @updatedAt
+  image             String
+  description       String      @db.Text
+  category          String      @default("REWARD")
+  requiredBadgeType BadgeType?
+  priceInPoints     Int         @default(0)
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
   userTrades        UserTrade[]
 
   @@map("trades")
 }
 
 model UserTrade {
-  id          Int      @id @default(autoincrement())
-  userId      Int
-  tradeId     Int
-  
-  isEquipped  Boolean  @default(false)  
-  purchasedAt DateTime @default(now())
-  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
-  trade Trade @relation(fields: [tradeId], references: [id], onDelete: Cascade)
+  id      Int @id @default(autoincrement())
+  userId  Int
+  tradeId Int
 
-  @@unique([userId, tradeId]) 
+  isEquipped  Boolean  @default(false)
+  purchasedAt DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trade       Trade    @relation(fields: [tradeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tradeId])
   @@index([userId])
   @@index([tradeId])
   @@map("user_trades")
 }
-
 
 model Challenge {
   id          Int           @id @default(autoincrement())
@@ -260,7 +272,7 @@ model Challenge {
   description String
   goal        Int
   rewardPoint Int
-  type        ChallengeType 
+  type        ChallengeType
   createdAt   DateTime      @default(now())
 
   @@map("challenges")
@@ -290,47 +302,47 @@ model UserChallenge {
 model UserActivityLog {
   id        Int      @id @default(autoincrement())
   userId    Int
-  type      String 
-  value     Float 
+  type      String
+  value     Float
   createdAt DateTime @default(now())
   metadata  Json?
   user      User     @relation(fields: [userId], references: [id])
 
-  @@map("user_activity_logs")
   @@index([userId])
+  @@map("user_activity_logs")
 }
 
 model UserAdaptiveProfile {
-  id             Int      @id @default(autoincrement())
-  userId         Int      @unique
-  currentCluster String   
-  confidence     Float    
+  id             Int    @id @default(autoincrement())
+  userId         Int    @unique
+  currentCluster String
+  confidence     Float
 
-  achieverIndex   Float   @default(0) 
-  freeSpiritIndex Float   @default(0) 
-  playerIndex     Float   @default(0) 
-  disruptorIndex  Float   @default(0) 
+  achieverIndex   Float @default(0)
+  freeSpiritIndex Float @default(0)
+  playerIndex     Float @default(0)
+  disruptorIndex  Float @default(0)
 
-  lastUpdated    DateTime @default(now()) @updatedAt
-  user           User     @relation(fields: [userId], references: [id])
+  lastUpdated DateTime @default(now()) @updatedAt
+  user        User     @relation(fields: [userId], references: [id])
 
-  @@map("user_adaptive_profiles")
   @@index([userId])
+  @@map("user_adaptive_profiles")
 }
 
 model Post {
-  id        Int       @id @default(autoincrement())
+  id        Int      @id @default(autoincrement())
   userId    Int
-  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  content   String?   @db.Text
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String?  @db.Text
   link      String?
   fileUrl   String?
   fileName  String?
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  
-  likes     Like[]
-  comments  Comment[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  likes    Like[]
+  comments Comment[]
 }
 
 model Like {
@@ -340,7 +352,7 @@ model Like {
   post   Post @relation(fields: [postId], references: [id], onDelete: Cascade)
   user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([postId, userId]) 
+  @@unique([postId, userId])
 }
 
 model Comment {
@@ -351,4 +363,413 @@ model Comment {
   createdAt DateTime @default(now())
   post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ============================================================
+// Pipeline video -> draf soal dan pembahasan (LV-002, ADR-0017)
+// ============================================================
+
+/// ADR-0019: jenis chapter.
+enum ChapterType {
+  REGULAR
+  VIDEO
+}
+
+enum VideoStatus {
+  UPLOADED
+  PROCESSING
+  READY_FOR_REVIEW
+  FAILED
+  PUBLISHED
+}
+
+enum JobStage {
+  QUEUED
+  TRANSCRIBING
+  SEGMENTING
+  EXTRACTING_FRAMES
+  GENERATING
+  VALIDATING
+  DONE
+  FAILED
+}
+
+enum MaterialGroup {
+  FORMULA_INTERPRETASI
+  EKUIVALENSI_TABLEAUX
+  DEDUKSI_GENTZEN
+  DEDUKSI_HILBERT
+  RESOLUSI
+  BDD
+}
+
+enum SegmentStatus {
+  PENDING
+  GENERATED
+  FAILED
+}
+
+enum SlotStatus {
+  OK
+  GENERATION_FAILED
+  INVALID_STRUCTURE
+  INSUFFICIENT_CONTEXT
+  DUPLICATE
+}
+
+enum ReviewStatus {
+  DRAFT
+  APPROVED
+  NEEDS_REVISION
+  REJECTED
+}
+
+enum VersionSource {
+  MODEL_RAW
+  INSTRUCTOR_EDIT
+}
+
+/// Cakupan job pemrosesan (ADR-0017 §7.1)
+enum JobScope {
+  ALL
+  SEGMENT
+}
+
+enum ModelTask {
+  ASR
+  SEGMENTATION
+  QG
+  AE
+}
+
+model VideoSource {
+  id                  Int           @id @default(autoincrement())
+  courseId            Int
+  chapterId           Int?
+  title               String
+  materialGroup       MaterialGroup
+  originalFileName    String
+  filePath            String // relatif terhadap MEDIA_ROOT, mis. videos/7/source.mp4
+  mimeType            String
+  sizeBytes           BigInt
+  sha256              String        @db.VarChar(64)
+  durationSec         Float
+  permissionConfirmed Boolean       @default(false)
+  status              VideoStatus   @default(UPLOADED)
+  // Generasi data aktif (ADR-0017 §7.1); naik saat job proses ulang ALL selesai
+  currentGeneration   Int           @default(1)
+  uploadedById        Int
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  course       Course               @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  chapter      Chapter?             @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  uploadedBy   User                 @relation("VideoUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
+  jobs         ProcessingJob[]
+  chunks       TranscriptChunk[]
+  segments     VideoSegment[]
+  publications PublicationVersion[]
+  attempts     PracticeAttempt[]
+
+  @@unique([courseId, sha256])
+  @@index([courseId])
+  @@index([status])
+  @@index([uploadedById])
+  @@map("video_sources")
+}
+
+model ProcessingJob {
+  id                  Int          @id @default(autoincrement())
+  videoSourceId       Int
+  stage               JobStage     @default(QUEUED)
+  progress            Int          @default(0)
+  statusMessage       String?      @db.Text
+  errorMessage        String?      @db.Text
+  failedStage         JobStage?
+  attempt             Int          @default(1)
+  scope               JobScope     @default(ALL)
+  // Untuk scope SEGMENT: segmen aktif yang diproses ulang
+  segmentId           Int?
+  // Generasi data yang ditulis job ini (ALL proses ulang = currentGeneration + 1; SEGMENT = generasi segmennya)
+  generation          Int          @default(1)
+  // Status video sebelum job proses ulang dibuat; dipulihkan bila job gagal
+  previousVideoStatus VideoStatus?
+  // Riwayat waktu per tahap (LV-027): [{ stage, attempt, startedAt, endedAt, endReason }]; QUEUED = waktu antre
+  stageTimings        Json         @default("[]")
+  workerId            String?
+  heartbeatAt         DateTime?
+  queuedAt            DateTime     @default(now())
+  startedAt           DateTime?
+  finishedAt          DateTime?
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  videoSource VideoSource    @relation(fields: [videoSourceId], references: [id], onDelete: Cascade)
+  segment     VideoSegment?  @relation(fields: [segmentId], references: [id], onDelete: SetNull)
+  modelRuns   ModelRun[]
+  slots       QuestionSlot[]
+
+  @@index([videoSourceId])
+  @@index([stage])
+  @@index([segmentId])
+  @@map("processing_jobs")
+}
+
+model ModelRun {
+  id         Int       @id @default(autoincrement())
+  jobId      Int
+  attempt    Int       @default(1)
+  task       ModelTask
+  mode       String?
+  config     Json
+  durationMs Int?
+  createdAt  DateTime  @default(now())
+
+  job          ProcessingJob        @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  slots        QuestionSlot[]
+  explanations ExplanationVersion[]
+
+  @@index([jobId])
+  @@map("model_runs")
+}
+
+model TranscriptChunk {
+  id            Int      @id @default(autoincrement())
+  videoSourceId Int
+  code          String
+  startSec      Float
+  endSec        Float
+  text          String   @db.Text
+  version       String   @default("ASR_RAW")
+  generation    Int      @default(1)
+  createdAt     DateTime @default(now())
+
+  videoSource VideoSource @relation(fields: [videoSourceId], references: [id], onDelete: Cascade)
+
+  @@unique([videoSourceId, generation, version, code])
+  @@index([videoSourceId])
+  @@map("transcript_chunks")
+}
+
+model VideoSegment {
+  id            Int           @id @default(autoincrement())
+  videoSourceId Int
+  index         Int
+  startSec      Float
+  endSec        Float
+  topic         String?
+  chunkStart    String
+  chunkEnd      String
+  status        SegmentStatus @default(PENDING)
+  failureReason String?       @db.Text
+  generation    Int           @default(1)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  videoSource VideoSource     @relation(fields: [videoSourceId], references: [id], onDelete: Cascade)
+  frames      SegmentFrame[]
+  slots       QuestionSlot[]
+  jobs        ProcessingJob[]
+
+  @@unique([videoSourceId, generation, index])
+  @@index([videoSourceId])
+  @@index([status])
+  @@map("video_segments")
+}
+
+model SegmentFrame {
+  id        Int      @id @default(autoincrement())
+  segmentId Int
+  code      String
+  tAbsSec   Float
+  filePath  String // relatif terhadap MEDIA_ROOT
+  width     Int
+  height    Int
+  createdAt DateTime @default(now())
+
+  segment VideoSegment @relation(fields: [segmentId], references: [id], onDelete: Cascade)
+
+  @@unique([segmentId, code])
+  @@index([segmentId])
+  @@map("segment_frames")
+}
+
+model QuestionSlot {
+  id                Int          @id @default(autoincrement())
+  segmentId         Int
+  slotIndex         Int
+  modelRunId        Int?
+  status            SlotStatus
+  reason            String?      @db.Text
+  parseStatus       String
+  rawResponse       String       @db.Text // keluaran mentah model, immutable
+  reviewStatus      ReviewStatus @default(DRAFT)
+  // true bila soal slot gagal diisi manual oleh dosen (versi pertama INSTRUCTOR_EDIT); status asli tetap untuk evaluasi
+  filledManually    Boolean      @default(false)
+  // Percobaan ke-n untuk (segmen, slotIndex); hanya slot superseded = false yang aktif (ADR-0017 §7.1)
+  attemptNo         Int          @default(1)
+  superseded        Boolean      @default(false)
+  // Job yang membuat slot ini dan job yang menandainya superseded (untuk pembersihan/pemulihan per job)
+  jobId             Int?
+  supersededByJobId Int?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  segment      VideoSegment         @relation(fields: [segmentId], references: [id], onDelete: Cascade)
+  modelRun     ModelRun?            @relation(fields: [modelRunId], references: [id], onDelete: SetNull)
+  job          ProcessingJob?       @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  questions    QuestionVersion[]
+  explanations ExplanationVersion[]
+  reviews      ReviewRecord[]
+
+  @@unique([segmentId, slotIndex, attemptNo])
+  @@index([jobId])
+  @@index([supersededByJobId])
+  @@index([segmentId])
+  @@index([status])
+  @@index([reviewStatus])
+  @@map("question_slots")
+}
+
+model QuestionVersion {
+  id              Int           @id @default(autoincrement())
+  slotId          Int
+  versionNo       Int
+  source          VersionSource
+  qid             String?
+  stimulus        String?       @db.Text
+  stem            String        @db.Text
+  options         Json
+  answerKey       String        @db.VarChar(1)
+  concept         String?
+  cognitiveTarget String?
+  evidenceIds     Json?
+  editedById      Int?
+  createdAt       DateTime      @default(now())
+
+  slot     QuestionSlot   @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  editedBy User?          @relation("QuestionEditor", fields: [editedById], references: [id], onDelete: SetNull)
+  reviews  ReviewRecord[]
+
+  @@unique([slotId, versionNo])
+  @@index([slotId])
+  @@map("question_versions")
+}
+
+model ExplanationVersion {
+  id                     Int           @id @default(autoincrement())
+  slotId                 Int
+  versionNo              Int
+  source                 VersionSource
+  modelRunId             Int?
+  rawResponse            String?       @db.Text
+  parseStatus            String?
+  status                 String? // ok | insufficient_context | invalid_question
+  principle              String?       @db.Text
+  steps                  Json?
+  conclusion             String?       @db.Text
+  distractorExplanations Json?
+  evidenceIds            Json?
+  failureReason          String?       @db.Text
+  wordCount              Int           @default(0)
+  overLimit              Boolean       @default(false)
+  editedById             Int?
+  createdAt              DateTime      @default(now())
+
+  slot     QuestionSlot   @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  modelRun ModelRun?      @relation(fields: [modelRunId], references: [id], onDelete: SetNull)
+  editedBy User?          @relation("ExplanationEditor", fields: [editedById], references: [id], onDelete: SetNull)
+  reviews  ReviewRecord[]
+
+  @@unique([slotId, versionNo])
+  @@index([slotId])
+  @@map("explanation_versions")
+}
+
+model ReviewRecord {
+  id                   Int          @id @default(autoincrement())
+  slotId               Int
+  reviewerId           Int
+  decision             ReviewStatus
+  reason               String?      @db.Text
+  questionVersionId    Int?
+  explanationVersionId Int?
+  // checklist Tabel 3.8: { format, clarity, answerable, key, distractors, unique }
+  checklist            Json?
+  // Perkiraan lama pemeriksaan (detik) dari klien: slot dibuka -> keputusan (LV-027); opsional
+  reviewDurationSec    Float?
+  createdAt            DateTime     @default(now())
+
+  slot               QuestionSlot        @relation(fields: [slotId], references: [id], onDelete: Cascade)
+  reviewer           User                @relation("SlotReviewer", fields: [reviewerId], references: [id], onDelete: Restrict)
+  questionVersion    QuestionVersion?    @relation(fields: [questionVersionId], references: [id], onDelete: SetNull)
+  explanationVersion ExplanationVersion? @relation(fields: [explanationVersionId], references: [id], onDelete: SetNull)
+
+  @@index([slotId])
+  @@index([reviewerId])
+  @@map("review_records")
+}
+
+model PublicationVersion {
+  id            Int      @id @default(autoincrement())
+  videoSourceId Int
+  assessmentId  Int? // tidak dipakai: terbit tidak menulis ke Assessment (ADR-0018)
+  chapterId     Int?
+  items         Json // daftar slot + questionVersionId + explanationVersionId yang terbit
+  publishedById Int
+  publishedAt   DateTime @default(now())
+
+  // Restrict: video yang sudah terbit tidak dapat dihapus (LV-002)
+  videoSource VideoSource       @relation(fields: [videoSourceId], references: [id], onDelete: Restrict)
+  publishedBy User              @relation("VideoPublisher", fields: [publishedById], references: [id], onDelete: Restrict)
+  chapter     Chapter?          @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  attempts    PracticeAttempt[]
+
+  @@index([videoSourceId])
+  @@index([chapterId])
+  @@map("publication_versions")
+}
+
+// ============================================================
+// Latihan mahasiswa atas publikasi (LV-029, ADR-0017 §8)
+// ============================================================
+
+/// Satu kali kirim jawaban latihan. Dinilai terhadap versi soal pada publikasi yang dicatat (bukan publikasi terbaru).
+model PracticeAttempt {
+  id                   Int      @id @default(autoincrement())
+  userId               Int
+  videoSourceId        Int
+  publicationVersionId Int
+  score                Int // round(correct / total * 100)
+  correct              Int
+  total                Int
+  submittedAt          DateTime @default(now())
+
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  videoSource        VideoSource        @relation(fields: [videoSourceId], references: [id], onDelete: Cascade)
+  // Restrict: publikasi yang sudah dipakai mengerjakan latihan tidak boleh hilang (bukti penilaian)
+  publicationVersion PublicationVersion @relation(fields: [publicationVersionId], references: [id], onDelete: Restrict)
+  answers            PracticeAnswer[]
+
+  @@index([userId, videoSourceId])
+  @@index([publicationVersionId])
+  @@map("practice_attempts")
+}
+
+/// Jawaban per item. Id versi soal/pembahasan disalin dari item publikasi (versi bersifat append-only).
+model PracticeAnswer {
+  id                   Int      @id @default(autoincrement())
+  attemptId            Int
+  slotId               Int
+  questionVersionId    Int
+  explanationVersionId Int
+  choice               String?  @db.VarChar(1) // null = tidak dijawab (dinilai salah)
+  correct              Boolean
+  createdAt            DateTime @default(now())
+
+  attempt PracticeAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, slotId])
+  @@index([attemptId])
+  @@map("practice_answers")
 }
