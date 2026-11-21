@@ -18,6 +18,7 @@ import '../model/user.dart';
 import '../model/user_course.dart';
 import '../utils/colors.dart';
 import 'chapter_screen.dart';
+import 'student_unit/unit_list_screen.dart';
 
 class CourseDetailScreen extends StatefulWidget {
   final int id;
@@ -241,6 +242,8 @@ class _CourseDetail extends State<CourseDetailScreen> {
 
   Widget _decideChapterItem(int index) {
     if (uc == null) return const SizedBox();
+    // ADR-0019: chapter Materi Video selalu terbuka untuk semua mahasiswa.
+    if (listChapter[index].isVideo) return _buildVideoChapterItem(index);
     
     bool isAlwaysUnlocked = (userType == "Players" || userType == "Achievers" || userType == "Free Spirits");
     bool isUnlockedByProgress = index <= uc!.currentChapter - 1;
@@ -328,6 +331,95 @@ class _CourseDetail extends State<CourseDetailScreen> {
                             fontFamily: 'DIN_Next_Rounded'
                           )
                         ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Positioned(top: 0, child: _buildLevelCircle(chapter.level, isCurrent)),
+          if (isCurrent) Positioned(right: -10, bottom: 10, child: Image.asset('lib/assets/rocket.png', width: 45, height: 45)),
+        ],
+      ),
+    );
+  }
+
+  /// ADR-0019: kartu chapter Materi Video. Isinya daftar unit video chapter itu (M1 tersaring).
+  Widget _buildVideoChapterItem(int index) {
+    final chapter = listChapter[index];
+    final isCurrent = uc != null && index == uc!.currentChapter - 1;
+    final done = chapter.status?.isCompleted ?? false;
+
+    String displayedTitle = chapter.name;
+    if (userType == "Achievers" || userType == "Players") {
+      displayedTitle = "Level ${chapter.level}: ${chapter.name}";
+    }
+
+    return Center(
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.topCenter,
+        children: [
+          Container(
+            margin: const EdgeInsets.only(top: 30),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [BoxShadow(color: const Color(0xFF4A148C).withOpacity(0.2), blurRadius: 10, offset: const Offset(0, 5))],
+            ),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                key: Key('video-chapter-${chapter.id}'),
+                borderRadius: BorderRadius.circular(24),
+                onTap: () async {
+                  await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => UnitListScreen(
+                        courseId: idCourse,
+                        courseName: courseDetail?.courseName,
+                        chapterId: chapter.id,
+                        chapterName: displayedTitle,
+                      ),
+                    ),
+                  );
+                  if (mounted) _initialLoad();
+                },
+                child: Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24),
+                      gradient: const LinearGradient(colors: [Color(0xFF5E2B99), Color(0xFF441F7F)]),
+                      border: Border.all(color: Colors.white.withOpacity(0.1), width: 1.5)),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 50, 20, 24),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            _buildStatusIcon(done, Icons.smart_display_rounded),
+                            const SizedBox(width: 10),
+                            Text(done ? 'Materi Video - selesai' : 'Materi Video',
+                                style: const TextStyle(color: Colors.white70, fontSize: 13, fontFamily: 'DIN_Next_Rounded')),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          displayedTitle,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                            color: Colors.white,
+                            fontFamily: 'DIN_Next_Rounded'
+                          )
+                        ),
+                        const SizedBox(height: 6),
+                        const Text('Tonton per segmen, latihan soal, dan pembahasan',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: Colors.white70, fontSize: 12, fontFamily: 'DIN_Next_Rounded')),
                       ],
                     ),
                   ),
