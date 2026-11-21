@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-on-surface": "#edf0ff", "secondary-fixed-dim": "#86d0f4", "primary-fixed-dim": "#bcc2ff", "surface-variant": "#dbe2f8", "background": "#f9f9ff", "surface": "#f9f9ff", "primary": "#1c33c8", "error": "#ba1a1a", "on-primary": "#ffffff", "on-secondary-fixed-variant": "#004d66", "outline": "#757686", "surface-bright": "#f9f9ff", "surface-container-low": "#f1f3ff", "surface-container-lowest": "#ffffff", "secondary": "#006686", "surface-tint": "#384cdd", "on-surface": "#131c2b", "on-tertiary": "#ffffff", "on-background": "#131c2b", "on-primary-fixed": "#000c61", "on-error-container": "#93000a", "on-tertiary-container": "#73f966", "tertiary-container": "#00720c", "on-primary-container": "#d9dbff", "outline-variant": "#c5c5d7", "on-surface-variant": "#454655", "primary-fixed": "#dfe0ff", "surface-container-highest": "#dbe2f8", "surface-container": "#e8edff", "on-tertiary-fixed-variant": "#005306", "surface-dim": "#d2daf0", "on-secondary": "#ffffff", "tertiary-fixed": "#78ff6b", "inverse-surface": "#283041", "on-secondary-container": "#005f7d", "error-container": "#ffdad6", "on-primary-fixed-variant": "#172fc5", "primary-container": "#3c50e0", "secondary-fixed": "#c0e8ff", "tertiary-fixed-dim": "#5be151", "tertiary": "#005706", "on-tertiary-fixed": "#002201", "on-secondary-fixed": "#001f2b", "secondary-container": "#8ed8fd", "surface-container-high": "#e0e8fe", "inverse-primary": "#bcc2ff", "on-error": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "gutter-mobile": "1rem", "margin-mobile": "1rem", "space-xl": "2rem", "margin": "2rem", "gutter": "1.5rem", "space-md": "1rem", "space-xs": "0.25rem", "space-sm": "0.5rem" }, "fontFamily": { "body-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "code-inline": ["JetBrains Mono"], "body-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, "fontSize": { "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "headline-xl": ["28px", {"lineHeight": "36px", "fontWeight": "700"}], "code-inline": ["13px", {"lineHeight": "18px", "fontWeight": "500"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}], "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}], "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}], "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed top-0 left-0 h-screen w-[290px] bg-inverse-surface z-50 flex flex-col justify-between select-none"><div class="flex flex-col w-full"><div class="h-16 flex items-center px-6 gap-3"><span aria-label="LeveLearn Logo" class="w-8 h-8 rounded-md bg-tertiary-fixed-dim text-inverse-surface flex items-center justify-center font-headline-md text-headline-md font-bold leading-none select-none">L</span><span class="font-headline-sm text-headline-sm tracking-wider font-bold text-on-primary">LEVELEARN</span></div><div class="px-4 py-2"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline-variant px-3">Menu Dosen</span></div><nav class="flex flex-col px-3 space-y-1.5" data-active-classes="bg-on-surface-variant/20 text-on-primary font-label-lg border-l-4 border-primary-container shadow-sm"><a aria-current="page" class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg transition-colors bg-on-surface-variant/20 text-on-primary font-label-lg border-l-4 border-primary-container shadow-sm" data-path="unit-pembelajaran" href="#"><span class="material-symbols-outlined text-xl">menu_book</span><span>Unit Pembelajaran</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-outline-variant font-label-lg text-label-lg hover:bg-on-surface-variant/10 hover:text-on-primary transition-colors" data-path="mata-kuliah" href="#"><span class="material-symbols-outlined text-xl">school</span><span>Mata Kuliah</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-outline-variant font-label-lg text-label-lg hover:bg-on-surface-variant/10 hover:text-on-primary transition-colors" data-path="pengguna" href="#"><span class="material-symbols-outlined text-xl">group</span><span>Pengguna</span></a></nav></div><div class="p-4 mx-3 mb-4 rounded-lg bg-on-surface-variant/10"><div class="flex items-center gap-2 mb-1"><span class="material-symbols-outlined text-base text-tertiary-fixed">check_circle</span><span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-outline-variant">Kelas Berjalan</span></div><div class="font-label-lg text-label-lg text-on-primary truncate font-semibold">Logika Informatika</div><div class="font-code-inline text-code-inline text-outline-variant">IF-2101 • Sem Genap</div></div></aside><div class="pl-[290px] min-h-screen flex flex-col"><header class="fixed top-0 left-[290px] right-0 h-16 bg-surface-container-lowest z-40 flex items-center justify-between px-space-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-3 text-on-surface-variant w-80"><span class="material-symbols-outlined text-xl text-outline">search</span><span class="font-body-md text-body-md text-outline select-none">Cari unit, segmen, atau soal...</span></div><div class="flex items-center gap-5"><button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span></button><div class="h-8 w-px bg-surface-variant"></div><div class="flex items-center gap-3"><div class="flex flex-col text-right"><span class="font-label-lg text-label-lg text-on-surface font-semibold leading-tight">Dr. Ir. Aris Pratama, M.T.</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Dosen / Pengampu</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcrr5NtVFVlaCK78T13PFIaoSWqo3LlTIgonw0J7BESInGLGqOypkIGN8YANDYHKcXrIHQgh8lEQgX9D7-hHWxJiw_ipvfgfJLOLxAcMwILtDyAD_LoqdzSzOghvhOVulluf0m9wzADRvhJg0T-c0kFIIDJBJjoQVtQKVgmCx8Ss9FxN-yN-Ns-1hszM7VVjB8hoHqiI9BzHgmI1J79FuU9knrhq7mhcRTvNE00FPH60vuxuYQ_776hA"/></div></div></header><main class="w-full pt-16 min-h-[calc(100vh-64px)] bg-surface p-space-xl"><div class="flex flex-col w-full">
+<!-- Sticky Top Review Control Bar -->
+<div class="sticky top-16 z-30 -mx-space-xl px-space-xl py-3.5 bg-surface-container-lowest shadow-sm mb-6">
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+<!-- Breadcrumb, Title & Progress Meta -->
+<div class="flex flex-col gap-1 min-w-0">
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span>Unit Pembelajaran</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-on-surface font-semibold truncate">Modus Ponens dalam Sistem Hilbert</span>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">
+            Modus Ponens dalam Sistem Hilbert
+          </h1>
+<!-- Review Status Badge -->
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Siap diperiksa
+          </span>
+<div class="hidden sm:flex items-center gap-2 pl-2 border-l border-surface-variant">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+<span class="font-bold text-on-surface">9</span> dari 12 soal sudah diperiksa
+              </span>
+<div class="w-28 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Button Group -->
+<div class="flex flex-wrap items-center gap-2 sm:gap-2.5 shrink-0">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">save</span>
+<span>Simpan Draf</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+<span>Pratinjau Mahasiswa</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-error-container/40 text-error font-label-md text-label-md hover:bg-error-container/70 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+<span>Tolak &amp; Proses Ulang</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Terbitkan</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main 2-Column Review Workstation -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- LEFT COLUMN: Sticky Video Console (approx 40%) -->
+<div class="lg:col-span-5 flex flex-col gap-4 lg:sticky lg:top-[136px]">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Video Header info -->
+<div class="px-4 py-3 bg-inverse-surface text-inverse-on-surface flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">smart_display</span>
+<span class="font-label-md text-label-md truncate">Video Kuliah Sumber · 4 Segmen</span>
+</div>
+<span class="font-code-inline text-code-inline px-2 py-0.5 rounded bg-on-surface-variant/30 text-surface-container">
+            1080p • 60fps
+          </span>
+</div>
+<!-- Video Player Frame (16:9 Aspect Ratio) -->
+<div class="relative w-full aspect-video bg-inverse-surface group overflow-hidden">
+<img class="w-full h-full object-cover opacity-85" data-alt="Technical computer science lecture scene on a high resolution screen showing propositional logic and Hilbert deductive system formulas with logical trees, captured in crisp cinematic lighting with clean digital studio backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI9Xula0Ty-dYInBb3kF3PgGWLjho_TDZdj6Ph59yaZclj81qnyLSvqu6IGCNK-Mn2O0EfvqpGLzXFKZyTST-NtDdJEI8NstKeUqUun7ZR7EjbC0_RfLAdKD0j77fxR2JXICco_pzI-SwAz7u_8mR61E4uNPQg7z09NR8JOvbb1wp3f_BwJDaZBSURcvGnblblmciTs1MaWejvSf0m7uVSDAK1kVeHQlPSFLok7KPDByPULXy6t_b2Kw"/>
+<!-- Video Overlays and Focus State -->
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface via-transparent to-inverse-surface/40 flex flex-col justify-between p-4">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-inverse-surface/80 text-inverse-on-surface font-code-inline text-code-inline backdrop-blur-sm">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+                logika_m4_modus_ponens.mp4
+              </span>
+<button class="p-1.5 rounded-lg bg-inverse-surface/70 text-inverse-on-surface hover:bg-inverse-surface transition-colors" title="Layar Penuh" type="button">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+<!-- Big Play Icon overlay -->
+<div class="self-center flex items-center justify-center w-14 h-14 rounded-full bg-primary-container/90 text-on-primary shadow-lg cursor-pointer hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[32px] translate-x-0.5">play_arrow</span>
+</div>
+<!-- Timeline Scrubber with Timestamp Markers -->
+<div class="flex flex-col gap-1.5 bg-inverse-surface/90 p-2.5 rounded-lg backdrop-blur-sm">
+<div class="relative w-full h-2 bg-on-surface-variant/40 rounded-full cursor-pointer flex items-center">
+<!-- Played Track -->
+<div class="h-full bg-primary-container rounded-full" style="width: 22.5%;"></div>
+<!-- Playhead Pin -->
+<div class="absolute left-[22.5%] -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-on-primary shadow-md"></div>
+<!-- Timestamp Pins (Key segments marker) -->
+<div class="absolute left-0 -translate-x-1/2 w-1.5 h-3 rounded-sm bg-secondary-fixed" title="00:00 - Segmen 1"></div>
+<div class="absolute left-[22.5%] -translate-x-1/2 w-2 h-3.5 rounded-sm bg-primary-fixed shadow" title="05:27 - Segmen 2 (aktif)"></div>
+<div class="absolute left-[45.1%] -translate-x-1/2 w-1.5 h-3 rounded-sm bg-secondary-fixed" title="10:54 - Segmen 3"></div>
+<div class="absolute left-[77.9%] -translate-x-1/2 w-1.5 h-3 rounded-sm bg-secondary-fixed" title="18:50 - Segmen 4"></div>
+</div>
+<!-- Controls bar -->
+<div class="flex items-center justify-between text-inverse-on-surface text-[12px] font-label-sm">
+<div class="flex items-center gap-2">
+<button class="hover:text-primary-fixed transition-colors" title="Mundur 10 detik" type="button">
+<span class="material-symbols-outlined text-[18px]">replay_10</span>
+</button>
+<button class="hover:text-primary-fixed transition-colors" title="Putar" type="button">
+<span class="material-symbols-outlined text-[20px]">pause</span>
+</button>
+<button class="hover:text-primary-fixed transition-colors" title="Maju 10 detik" type="button">
+<span class="material-symbols-outlined text-[18px]">forward_10</span>
+</button>
+<span class="font-code-inline text-code-inline ml-1 text-on-primary-container">
+                    05:27 <span class="text-on-surface-variant">/ 24:10</span>
+</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-on-surface-variant/30 text-surface-bright font-code-inline text-[11px] font-semibold cursor-pointer hover:bg-on-surface-variant/50">
+                    1.0x
+                  </span>
+<span class="material-symbols-outlined text-[18px] cursor-pointer hover:text-primary-fixed">volume_up</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Video Sync Helper Callout -->
+<div class="p-3.5 bg-surface-container-low flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Klik rentang waktu segmen untuk melompat ke awal segmen pada pemutar video.
+          </p>
+</div>
+</div>
+<!-- Daftar Segmen -->
+<div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider">Segmen Video (4)</span>
+<button class="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-surface-container-low text-left transition-colors" type="button">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-code-inline text-[11px] font-bold shrink-0"><span class="material-symbols-outlined text-[13px]">play_arrow</span>00:00–05:27</span>
+<span class="font-label-md text-label-md text-on-surface truncate">Segmen 1 · Pengantar sistem Hilbert dan makna p → q</span>
+</button>
+<button class="w-full flex items-center gap-2.5 p-2 rounded-lg bg-primary-fixed/50 ring-1 ring-primary text-left" type="button">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary-container text-on-primary font-code-inline text-[11px] font-bold shrink-0"><span class="material-symbols-outlined text-[13px]">pause_circle</span>05:27–10:54</span>
+<span class="font-label-md text-label-md text-primary font-semibold truncate">Segmen 2 · Modus ponens sebagai aturan inferensi</span>
+</button>
+<button class="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-surface-container-low text-left transition-colors" type="button">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-code-inline text-[11px] font-bold shrink-0"><span class="material-symbols-outlined text-[13px]">play_arrow</span>10:54–18:50</span>
+<span class="font-label-md text-label-md text-on-surface truncate">Segmen 3 · Penerapan modus ponens pada bukti formal</span>
+</button>
+<button class="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-surface-container-low text-left transition-colors" type="button">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-code-inline text-[11px] font-bold shrink-0"><span class="material-symbols-outlined text-[13px]">play_arrow</span>18:50–24:10</span>
+<span class="font-label-md text-label-md text-on-surface truncate">Segmen 4 · Kesalahan logis: menegaskan konsekuen</span>
+</button>
+</div>
+<!-- Ringkasan Pemeriksaan -->
+<div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider">Status Pemeriksaan Soal</span>
+<span class="font-code-inline text-code-inline text-on-surface font-bold">9/12 diperiksa</span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Disetujui</span>
+<span class="font-headline-sm text-headline-sm font-bold text-tertiary mt-0.5">8</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Perlu revisi</span>
+<span class="font-headline-sm text-headline-sm font-bold text-secondary mt-0.5">1</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ditolak</span>
+<span class="font-headline-sm text-headline-sm font-bold text-error mt-0.5">0</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Gagal validasi</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface-variant mt-0.5">0</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hanya soal berstatus <strong>Disetujui</strong> yang akan diterbitkan.</p>
+</div>
+</div>
+<!-- RIGHT COLUMN: Soal & Segmen -->
+<div class="lg:col-span-7 flex flex-col gap-4">
+<!-- Tab Switcher -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-1.5 flex items-center justify-between">
+<div class="flex items-center gap-1.5" role="tablist">
+<button class="px-4 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-2 shadow-sm transition-all" id="tab-btn-soal" onclick="switchTab('soal')" type="button">
+<span class="material-symbols-outlined text-[18px]">quiz</span>
+<span>Soal (12)</span>
+</button>
+<button class="px-4 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label-md text-label-md flex items-center gap-2 transition-all" id="tab-btn-segmen" onclick="switchTab('segmen')" type="button">
+<span class="material-symbols-outlined text-[18px]">subtitles</span>
+<span>Segmen &amp; Transkrip (4)</span>
+</button>
+</div>
+<span class="hidden sm:inline-flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm px-3 py-1.5">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+<span>3 soal per segmen</span>
+</span>
+</div>
+<!-- TAB PANE 1: SOAL -->
+<div class="flex flex-col gap-3" id="tab-content-soal">
+<div class="flex items-center justify-between gap-2 px-1 pt-1">
+<div class="flex items-center gap-2 min-w-0">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-code-inline text-[11px] font-bold shrink-0"><span class="material-symbols-outlined text-[13px]">play_arrow</span>00:00–05:27</span>
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Segmen 1 · Pengantar sistem Hilbert dan makna p → q</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">3/3 disetujui</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-4 flex items-center justify-between gap-3 opacity-85 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-3 min-w-0">
+<span class="px-2 h-7 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-md text-label-md font-bold shrink-0">1.1–1.3</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">3 soal segmen 1</span>
+<span class="font-code-inline text-[11px] text-outline">Semua soal sudah diperiksa</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-fixed/30 text-tertiary font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">check_circle</span>Disetujui</span><span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface">expand_more</span></div>
+</div>
+<div class="flex items-center justify-between gap-2 px-1 pt-1">
+<div class="flex items-center gap-2 min-w-0">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-code-inline text-[11px] font-bold shrink-0"><span class="material-symbols-outlined text-[13px]">play_arrow</span>05:27–10:54</span>
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Segmen 2 · Modus ponens sebagai aturan inferensi</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">2/3 disetujui</span>
+</div>
+<!-- Soal 2.1 (TERBUKA) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-5 flex flex-col gap-4 ring-2 ring-primary">
+<!-- Accordion Header -->
+<div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-surface-variant">
+<div class="flex flex-wrap items-center gap-2.5">
+<span class="px-2 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md text-label-md font-bold">2.1</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Soal 1 dari 3 · Segmen 2</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+                Menerapkan aturan
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-tertiary-fixed/30 text-tertiary font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">rule</span>
+                Lolos validasi struktur
+              </span>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-fixed/30 text-tertiary font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">check_circle</span>Disetujui</span>
+<button class="p-1 rounded text-outline hover:text-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">expand_less</span>
+</button>
+</div>
+</div>
+<!-- Version note -->
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">history</span>
+<span>Versi 2 · direvisi dosen · keluaran mentah tersimpan</span>
+<a class="text-primary hover:underline ml-1" href="#">Bandingkan dengan versi 1</a>
+</div>
+<!-- Question Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center justify-between">
+<span>Batang Soal</span>
+<span class="text-on-surface-variant font-normal">Notasi logika Unicode</span>
+</label>
+<textarea class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary shadow-sm leading-relaxed" rows="2">Diketahui premis p → q dan p. Kesimpulan yang sah menurut modus ponens adalah ...</textarea>
+</div>
+<!-- Multiple Choice Options (A-D) -->
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold">Pilihan Jawaban &amp; Kunci</label>
+<div class="p-3 rounded-lg bg-tertiary-fixed/20 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 flex-1 min-w-0">
+<input checked="" class="w-4 h-4 text-tertiary accent-tertiary cursor-pointer" name="kunci_s2q1" type="radio"/>
+<span class="font-label-md text-label-md font-bold text-on-surface">A.</span>
+<input class="bg-transparent font-code-inline text-code-inline font-bold text-on-surface focus:outline-none flex-1 min-w-0" type="text" value="q"/>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-tertiary text-on-tertiary font-label-sm text-label-sm font-semibold shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+                Kunci
+              </span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between gap-3 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3 flex-1 min-w-0">
+<input class="w-4 h-4 text-primary accent-primary cursor-pointer" name="kunci_s2q1" type="radio"/>
+<span class="font-label-md text-label-md font-bold text-on-surface">B.</span>
+<input class="bg-transparent font-code-inline text-code-inline text-on-surface focus:outline-none flex-1 min-w-0" type="text" value="¬p"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Pengecoh</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between gap-3 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3 flex-1 min-w-0">
+<input class="w-4 h-4 text-primary accent-primary cursor-pointer" name="kunci_s2q1" type="radio"/>
+<span class="font-label-md text-label-md font-bold text-on-surface">C.</span>
+<input class="bg-transparent font-code-inline text-code-inline text-on-surface focus:outline-none flex-1 min-w-0" type="text" value="¬q"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Pengecoh</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between gap-3 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3 flex-1 min-w-0">
+<input class="w-4 h-4 text-primary accent-primary cursor-pointer" name="kunci_s2q1" type="radio"/>
+<span class="font-label-md text-label-md font-bold text-on-surface">D.</span>
+<input class="bg-transparent font-code-inline text-code-inline text-on-surface focus:outline-none flex-1 min-w-0" type="text" value="q → p"/>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Pengecoh</span>
+</div>
+</div>
+<!-- Pembahasan (AE) -->
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold">Pembahasan</label>
+<span class="font-code-inline text-[11px] text-on-surface-variant">86/300 kata</span>
+</div>
+<div class="p-3.5 rounded-lg bg-surface-container-low flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-tertiary font-bold uppercase tracking-wide">Alasan kunci benar</span>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">Kunci A benar: dari <span class="font-code-inline text-code-inline font-bold px-1 py-0.5 rounded bg-surface-variant">p → q</span> dan <span class="font-code-inline text-code-inline font-bold px-1 py-0.5 rounded bg-surface-variant">p</span>, modus ponens memungkinkan kita menarik <span class="font-code-inline text-code-inline font-bold px-1 py-0.5 rounded bg-surface-variant">q</span>.</p>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wide">Langkah penalaran</span>
+<div class="p-2.5 rounded bg-surface-container-highest font-code-inline text-code-inline text-on-surface flex flex-col gap-0.5">
+<span>1. p → q    (premis)</span>
+<span>2. p        (premis)</span>
+<span>3. q        (MP dari 1, 2)</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-error font-bold uppercase tracking-wide">Alasan tiap pengecoh salah</span>
+<ul class="font-body-md text-body-md text-on-surface leading-relaxed space-y-1">
+<li><strong>B. <span class="font-code-inline text-code-inline">¬p</span></strong> salah karena p diketahui benar sebagai premis.</li>
+<li><strong>C. <span class="font-code-inline text-code-inline">¬q</span></strong> salah karena bertentangan dengan hasil modus ponens: jika p dan p → q benar, q harus benar.</li>
+<li><strong>D. <span class="font-code-inline text-code-inline">q → p</span></strong> salah karena itu konvers implikasi dan tidak dapat diturunkan dari premis.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Rujukan segmen -->
+<div class="p-3 rounded-lg bg-surface-container-high/60 flex flex-wrap items-center justify-between gap-3">
+<div class="flex flex-wrap items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">schedule</span>
+<span class="font-label-sm text-label-sm font-semibold text-on-surface">Rujukan:</span>
+<span class="font-code-inline text-code-inline text-on-surface">Segmen 2 · 05:27–10:54</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">(dari metadata segmen)</span>
+</div>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-primary font-label-sm text-label-sm font-bold shadow-sm hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+<span>Putar segmen</span>
+</button>
+</div>
+<!-- Checklist pemeriksaan -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Daftar periksa dosen</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 font-body-sm text-body-sm text-on-surface-variant">
+<label class="flex items-center gap-2"><input checked="" class="w-4 h-4 accent-primary" type="checkbox"/>Batang soal jelas</label>
+<label class="flex items-center gap-2"><input checked="" class="w-4 h-4 accent-primary" type="checkbox"/>Semua opsi &amp; kunci tepat</label>
+<label class="flex items-center gap-2"><input checked="" class="w-4 h-4 accent-primary" type="checkbox"/>Alasan tiap pengecoh tepat</label>
+<label class="flex items-center gap-2"><input checked="" class="w-4 h-4 accent-primary" type="checkbox"/>Langkah penalaran benar</label>
+<label class="flex items-center gap-2"><input checked="" class="w-4 h-4 accent-primary" type="checkbox"/>Notasi logika &amp; bahasa benar</label>
+<label class="flex items-center gap-2"><input checked="" class="w-4 h-4 accent-primary" type="checkbox"/>Sesuai isi segmen sumber</label>
+</div>
+<p class="font-body-sm text-body-sm text-outline">Lolos validasi struktur bukan alasan untuk menyetujui; periksa isi soal terhadap segmen sumber.</p>
+</div>
+<!-- Contoh tambahan (opsional) -->
+<details class="rounded-lg bg-surface-container-low/70 p-3 group">
+<summary class="cursor-pointer list-none flex items-center justify-between gap-2 font-label-md text-label-md text-on-surface">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-secondary">lightbulb</span>Contoh tambahan di luar video (opsional, perlu persetujuan)</span>
+<span class="material-symbols-outlined text-outline text-[18px] group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-2.5 flex flex-col gap-2">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">Misalkan p: “hari hujan” dan q: “jalan basah”. Jika diketahui “jika hari hujan maka jalan basah” dan “hari hujan”, maka dengan modus ponens kita menyimpulkan “jalan basah”.</p>
+<p class="font-body-sm text-body-sm text-outline">Ditampilkan terpisah dari pembahasan utama dan hanya terbit jika disetujui.</p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-tertiary font-label-sm text-label-sm font-bold shadow-sm" type="button">Setujui contoh</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container" type="button">Abaikan</button>
+</div>
+</div>
+</details>
+<!-- Keputusan per soal -->
+<div class="pt-3 border-t border-surface-variant flex flex-wrap items-center justify-between gap-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Keputusan untuk soal ini:</span>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-error-container/40 text-error font-label-md text-label-md hover:bg-error-container/70 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span><span>Tolak</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span><span>Revisi</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-tertiary text-on-tertiary font-label-md text-label-md shadow-sm hover:opacity-90 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">check</span><span>Setujui</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-4 flex items-center justify-between gap-3 opacity-85 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-3 min-w-0">
+<span class="px-2 h-7 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-md text-label-md font-bold shrink-0">2.2</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Penarikan kesimpulan dari dua premis implikasi</span>
+<span class="font-code-inline text-[11px] text-outline">Kunci: C • Rujukan: Segmen 2 · 05:27–10:54</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-fixed/30 text-tertiary font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">check_circle</span>Disetujui</span><span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface">expand_more</span></div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-4 flex items-center justify-between gap-3 opacity-85 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-3 min-w-0">
+<span class="px-2 h-7 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-md text-label-md font-bold shrink-0">2.3</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">Mengenali bentuk argumen modus ponens</span>
+<span class="font-code-inline text-[11px] text-outline">Kunci: B • Rujukan: Segmen 2 · 05:27–10:54</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">edit_note</span>Perlu revisi</span><span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface">expand_more</span></div>
+</div>
+<div class="flex items-center justify-between gap-2 px-1 pt-1">
+<div class="flex items-center gap-2 min-w-0">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-code-inline text-[11px] font-bold shrink-0"><span class="material-symbols-outlined text-[13px]">play_arrow</span>10:54–18:50</span>
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Segmen 3 · Penerapan modus ponens pada bukti formal</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">3/3 disetujui</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-4 flex items-center justify-between gap-3 opacity-85 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-3 min-w-0">
+<span class="px-2 h-7 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-md text-label-md font-bold shrink-0">3.1–3.3</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">3 soal segmen 3</span>
+<span class="font-code-inline text-[11px] text-outline">Semua soal sudah diperiksa</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-fixed/30 text-tertiary font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">check_circle</span>Disetujui</span><span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface">expand_more</span></div>
+</div>
+<div class="flex items-center justify-between gap-2 px-1 pt-1">
+<div class="flex items-center gap-2 min-w-0">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-code-inline text-[11px] font-bold shrink-0"><span class="material-symbols-outlined text-[13px]">play_arrow</span>18:50–24:10</span>
+<span class="font-label-md text-label-md text-on-surface font-bold truncate">Segmen 4 · Kesalahan logis: menegaskan konsekuen</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">0/3 diperiksa</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-4 flex items-center justify-between gap-3 opacity-85 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-3 min-w-0">
+<span class="px-2 h-7 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-md text-label-md font-bold shrink-0">4.1–4.3</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-semibold text-on-surface truncate">3 soal segmen 4</span>
+<span class="font-code-inline text-[11px] text-outline">Belum diperiksa</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold"><span class="material-symbols-outlined text-[14px]">pending</span>Belum diperiksa</span><span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface">expand_more</span></div>
+</div>
+</div>
+<!-- TAB PANE 2: SEGMEN & TRANSKRIP -->
+<div class="hidden flex flex-col gap-4" id="tab-content-segmen">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-5 flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2.5">
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-code-inline text-code-inline font-bold hover:bg-secondary-fixed-dim transition-colors" title="Lompat ke video" type="button">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+<span>00:00–05:27</span>
+</button>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Segmen 1 · Pengantar sistem Hilbert dan makna p → q</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 soal</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-outline">lock</span>Kutipan transkrip ASR (hanya baca, sumber pemeriksaan)</label>
+<p class="p-3 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant leading-relaxed italic">“…kita mulai dari sistem Hilbert. Formula p → q dibaca jika p maka q, dan hanya bernilai salah ketika p benar dan q salah…”</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-20 h-12 rounded bg-surface-container-high flex items-center justify-center text-outline"><span class="material-symbols-outlined text-[18px]">image</span></div>
+<div class="w-20 h-12 rounded bg-surface-container-high flex items-center justify-center text-outline"><span class="material-symbols-outlined text-[18px]">image</span></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Frame terpilih</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-5 flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2.5">
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-code-inline text-code-inline font-bold hover:bg-secondary-fixed-dim transition-colors" title="Lompat ke video" type="button">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+<span>05:27–10:54</span>
+</button>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Segmen 2 · Modus ponens sebagai aturan inferensi</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 soal</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-outline">lock</span>Kutipan transkrip ASR (hanya baca, sumber pemeriksaan)</label>
+<p class="p-3 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant leading-relaxed italic">“…jadi kalau kita punya p → q, lalu kita punya p, maka kita boleh menuliskan q. Inilah modus ponens, aturan inferensi satu-satunya di sistem ini…”</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-20 h-12 rounded bg-surface-container-high flex items-center justify-center text-outline"><span class="material-symbols-outlined text-[18px]">image</span></div>
+<div class="w-20 h-12 rounded bg-surface-container-high flex items-center justify-center text-outline"><span class="material-symbols-outlined text-[18px]">image</span></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Frame terpilih</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-5 flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2.5">
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-code-inline text-code-inline font-bold hover:bg-secondary-fixed-dim transition-colors" title="Lompat ke video" type="button">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+<span>10:54–18:50</span>
+</button>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Segmen 3 · Penerapan modus ponens pada bukti formal</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 soal</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-outline">lock</span>Kutipan transkrip ASR (hanya baca, sumber pemeriksaan)</label>
+<p class="p-3 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant leading-relaxed italic">“…sekarang kita pakai modus ponens di dalam bukti. Baris pertama aksioma, baris kedua premis, lalu baris ketiga kita turunkan dengan MP…”</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-20 h-12 rounded bg-surface-container-high flex items-center justify-center text-outline"><span class="material-symbols-outlined text-[18px]">image</span></div>
+<div class="w-20 h-12 rounded bg-surface-container-high flex items-center justify-center text-outline"><span class="material-symbols-outlined text-[18px]">image</span></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Frame terpilih</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-5 flex flex-col gap-3">
+<div class="flex flex-wrap items-center justify-between gap-2.5">
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-code-inline text-code-inline font-bold hover:bg-secondary-fixed-dim transition-colors" title="Lompat ke video" type="button">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+<span>18:50–24:10</span>
+</button>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Segmen 4 · Kesalahan logis: menegaskan konsekuen</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 soal</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-outline">lock</span>Kutipan transkrip ASR (hanya baca, sumber pemeriksaan)</label>
+<p class="p-3 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant leading-relaxed italic">“…hati-hati, dari p → q dan q kita tidak boleh menyimpulkan p. Itu kesalahan menegaskan konsekuen…”</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-20 h-12 rounded bg-surface-container-high flex items-center justify-center text-outline"><span class="material-symbols-outlined text-[18px]">image</span></div>
+<div class="w-20 h-12 rounded bg-surface-container-high flex items-center justify-center text-outline"><span class="material-symbols-outlined text-[18px]">image</span></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Frame terpilih</span>
+</div>
+</div>
+<p class="px-1 font-body-sm text-body-sm text-outline">Sistem tidak membuat ringkasan materi. Transkrip ditampilkan hanya sebagai sumber untuk memeriksa soal.</p>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function switchTab(tabName) {
+    const btnSoal = document.getElementById('tab-btn-soal');
+    const btnSegmen = document.getElementById('tab-btn-segmen');
+    const paneSoal = document.getElementById('tab-content-soal');
+    const paneSegmen = document.getElementById('tab-content-segmen');
+    const on = "px-4 py-2.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-2 shadow-sm transition-all";
+    const off = "px-4 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label-md text-label-md flex items-center gap-2 transition-all";
+    const soal = tabName === 'soal';
+    btnSoal.className = soal ? on : off;
+    btnSegmen.className = soal ? off : on;
+    paneSoal.classList.toggle('hidden', !soal);
+    paneSegmen.classList.toggle('hidden', soal);
+  }
+</script></main></div></body></html>

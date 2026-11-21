@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-on-surface": "#edf0ff", "secondary-fixed-dim": "#86d0f4", "primary-fixed-dim": "#bcc2ff", "surface-variant": "#dbe2f8", "background": "#f9f9ff", "surface": "#f9f9ff", "primary": "#1c33c8", "error": "#ba1a1a", "on-primary": "#ffffff", "on-secondary-fixed-variant": "#004d66", "outline": "#757686", "surface-bright": "#f9f9ff", "surface-container-low": "#f1f3ff", "surface-container-lowest": "#ffffff", "secondary": "#006686", "surface-tint": "#384cdd", "on-surface": "#131c2b", "on-tertiary": "#ffffff", "on-background": "#131c2b", "on-primary-fixed": "#000c61", "on-error-container": "#93000a", "on-tertiary-container": "#73f966", "tertiary-container": "#00720c", "on-primary-container": "#d9dbff", "outline-variant": "#c5c5d7", "on-surface-variant": "#454655", "primary-fixed": "#dfe0ff", "surface-container-highest": "#dbe2f8", "surface-container": "#e8edff", "on-tertiary-fixed-variant": "#005306", "surface-dim": "#d2daf0", "on-secondary": "#ffffff", "tertiary-fixed": "#78ff6b", "inverse-surface": "#283041", "on-secondary-container": "#005f7d", "error-container": "#ffdad6", "on-primary-fixed-variant": "#172fc5", "primary-container": "#3c50e0", "secondary-fixed": "#c0e8ff", "tertiary-fixed-dim": "#5be151", "tertiary": "#005706", "on-tertiary-fixed": "#002201", "on-secondary-fixed": "#001f2b", "secondary-container": "#8ed8fd", "surface-container-high": "#e0e8fe", "inverse-primary": "#bcc2ff", "on-error": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "gutter-mobile": "1rem", "margin-mobile": "1rem", "space-xl": "2rem", "margin": "2rem", "gutter": "1.5rem", "space-md": "1rem", "space-xs": "0.25rem", "space-sm": "0.5rem" }, "fontFamily": { "body-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "code-inline": ["JetBrains Mono"], "body-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"] }, "fontSize": { "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "headline-xl": ["28px", {"lineHeight": "36px", "fontWeight": "700"}], "code-inline": ["13px", {"lineHeight": "18px", "fontWeight": "500"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}], "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}], "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}], "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed top-0 left-0 h-screen w-[290px] bg-inverse-surface z-50 flex flex-col justify-between select-none"><div class="flex flex-col w-full"><div class="h-16 flex items-center px-6 gap-3"><span aria-label="LeveLearn Logo" class="w-8 h-8 rounded-md bg-tertiary-fixed-dim text-inverse-surface flex items-center justify-center font-headline-md text-headline-md font-bold leading-none select-none">L</span><span class="font-headline-sm text-headline-sm tracking-wider font-bold text-on-primary">LEVELEARN</span></div><div class="px-4 py-2"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline-variant px-3">Menu Dosen</span></div><nav class="flex flex-col px-3 space-y-1.5" data-active-classes="bg-on-surface-variant/20 text-on-primary font-label-lg border-l-4 border-primary-container shadow-sm"><a aria-current="page" class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg transition-colors bg-on-surface-variant/20 text-on-primary font-label-lg border-l-4 border-primary-container shadow-sm" data-path="unit-pembelajaran" href="#"><span class="material-symbols-outlined text-xl">menu_book</span><span>Unit Pembelajaran</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-outline-variant font-label-lg text-label-lg hover:bg-on-surface-variant/10 hover:text-on-primary transition-colors" data-path="mata-kuliah" href="#"><span class="material-symbols-outlined text-xl">school</span><span>Mata Kuliah</span></a><a class="flex items-center gap-3.5 px-3.5 py-3 rounded-lg text-outline-variant font-label-lg text-label-lg hover:bg-on-surface-variant/10 hover:text-on-primary transition-colors" data-path="pengguna" href="#"><span class="material-symbols-outlined text-xl">group</span><span>Pengguna</span></a></nav></div><div class="p-4 mx-3 mb-4 rounded-lg bg-on-surface-variant/10"><div class="flex items-center gap-2 mb-1"><span class="material-symbols-outlined text-base text-tertiary-fixed">check_circle</span><span class="font-label-sm text-label-sm font-semibold uppercase tracking-wider text-outline-variant">Kelas Berjalan</span></div><div class="font-label-lg text-label-lg text-on-primary truncate font-semibold">Logika Informatika</div><div class="font-code-inline text-code-inline text-outline-variant">IF-2101 • Sem Genap</div></div></aside><div class="pl-[290px] min-h-screen flex flex-col"><header class="fixed top-0 left-[290px] right-0 h-16 bg-surface-container-lowest z-40 flex items-center justify-between px-space-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-3 text-on-surface-variant w-80"><span class="material-symbols-outlined text-xl text-outline">search</span><span class="font-body-md text-body-md text-outline select-none">Cari unit, segmen, atau soal...</span></div><div class="flex items-center gap-5"><button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span></button><div class="h-8 w-px bg-surface-variant"></div><div class="flex items-center gap-3"><div class="flex flex-col text-right"><span class="font-label-lg text-label-lg text-on-surface font-semibold leading-tight">Dr. Ir. Aris Pratama, M.T.</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-tight">Dosen / Pengampu</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcrr5NtVFVlaCK78T13PFIaoSWqo3LlTIgonw0J7BESInGLGqOypkIGN8YANDYHKcXrIHQgh8lEQgX9D7-hHWxJiw_ipvfgfJLOLxAcMwILtDyAD_LoqdzSzOghvhOVulluf0m9wzADRvhJg0T-c0kFIIDJBJjoQVtQKVgmCx8Ss9FxN-yN-Ns-1hszM7VVjB8hoHqiI9BzHgmI1J79FuU9knrhq7mhcRTvNE00FPH60vuxuYQ_776hA"/></div></div></header><main class="w-full pt-16 min-h-[calc(100vh-64px)] bg-surface p-space-xl"><div class="flex flex-col w-full">
+<!-- Header Konten Atas -->
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+<div class="flex flex-col">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline bg-surface-container px-2.5 py-0.5 rounded">IF-2101 • GENAP 2026/2027</span>
+<span class="text-outline-variant text-body-sm font-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Semester 4 · Angkatan 2025</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Unit Pembelajaran</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Kelola video kuliah Logika Proposisi, segmen per subtopik, serta soal pilihan ganda dan pembahasannya sebelum diterbitkan ke mahasiswa.</p>
+</div>
+<div class="flex items-center gap-3 self-start md:self-auto">
+<button class="inline-flex items-center gap-2 bg-primary-container text-on-primary px-5 py-2.5 rounded-lg font-label-lg text-label-lg shadow-sm hover:opacity-90 active:scale-[0.99] transition-all" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>Tambah Video</span>
+</button>
+</div>
+</div>
+<!-- Statistik Ringkas & Indikator AI Sync -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wide text-outline">Total Unit</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-0.5">4 <span class="font-body-sm text-body-sm text-outline font-normal">Video</span></div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">smart_display</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wide text-outline">Diterbitkan</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-0.5">1 <span class="font-body-sm text-body-sm text-outline font-normal">Aktif</span></div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-xl">verified</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wide text-outline">Perlu Peninjauan</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-0.5">1 <span class="font-body-sm text-body-sm text-outline font-normal">Siap</span></div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-xl">assignment_late</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm uppercase tracking-wide text-outline">Proses Pipeline</div>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-0.5">2 <span class="font-body-sm text-body-sm text-outline font-normal">Sistem</span></div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">sync</span>
+</div>
+</div>
+</div>
+<!-- Panel Filter & Kontrol -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm mb-4">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+<!-- Input Pencarian -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg select-none">search</span>
+<input class="w-full h-[42px] pl-10 pr-4 bg-surface-container-lowest rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container/20 transition-all" id="search-input" placeholder="Cari unit pembelajaran..." type="text"/>
+</div>
+<!-- Filter Dropdown: Status -->
+<div class="relative w-full sm:w-48">
+<select class="w-full h-[42px] px-3 pr-8 bg-surface-container-lowest rounded-lg font-body-md text-body-md text-on-surface appearance-none focus:outline-none focus:ring-2 focus:ring-primary-container/20 cursor-pointer" id="filter-status">
+<option value="all">Semua status</option>
+<option value="diterbitkan">Diterbitkan</option>
+<option value="siap-diperiksa">Siap diperiksa</option>
+<option value="sedang-disiapkan">Sedang disiapkan</option>
+<option value="gagal-disiapkan">Gagal disiapkan</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-lg pointer-events-none">expand_more</span>
+</div>
+<!-- Filter Dropdown: Kelompok Materi -->
+<div class="relative w-full sm:w-56">
+<select class="w-full h-[42px] px-3 pr-8 bg-surface-container-lowest rounded-lg font-body-md text-body-md text-on-surface appearance-none focus:outline-none focus:ring-2 focus:ring-primary-container/20 cursor-pointer" id="filter-materi">
+<option value="all">Semua materi</option>
+<option value="Logika Proposisi">Logika Proposisi</option>
+<option value="Sistem Deduksi Proposisi">Sistem Deduksi Proposisi</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-lg pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Counter Info -->
+<div class="flex items-center justify-between sm:justify-end gap-3 text-on-surface-variant font-label-md text-label-md pt-2 lg:pt-0">
+<span class="inline-flex items-center gap-1.5 bg-surface-container-low px-3 py-1.5 rounded-lg">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span id="unit-count-text">Menampilkan 4 unit pembelajaran</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Kartu Tabel Modern -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden mb-6">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant">
+<th class="py-3.5 px-5 font-label-md text-label-md uppercase tracking-wider" scope="col">JUDUL UNIT</th>
+<th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider" scope="col">KELOMPOK MATERI</th>
+<th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider" scope="col">DURASI</th>
+<th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider" scope="col">STATUS</th>
+<th class="py-3.5 px-4 font-label-md text-label-md uppercase tracking-wider" scope="col">TERAKHIR DIUBAH</th>
+<th class="py-3.5 px-5 font-label-md text-label-md uppercase tracking-wider text-right" scope="col">AKSI</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/40" id="unit-table-body">
+<!-- Baris 1: Diterbitkan -->
+<tr class="unit-row hover:bg-surface-container-low/60 transition-colors" data-materi="Logika Proposisi" data-status="diterbitkan" data-title="pengantar formula dan interpretasi">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3.5">
+<div class="relative w-16 h-10 rounded-md overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="A clean technical digital slide cover for an introductory computer science logic lecture showing propositional logic formulas, truth tables, and mathematical symbols rendered in sharp navy blue and soft cyan lighting against a pristine minimalist studio background, 4k ultra-high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaqjaFgOuOxtFLKU_NPTkjgxxtu1OZMyk6IVqhhTXMN6XTd7wAxXF6gifAqbNIXI4topJCmWApy1KEOH60FYXX5sRa2u1CfV9Baq9Y0gW_JOZ5O7qqwZ8plEOpTlyZ2b-HJYIRvYKYrRnWKBfg3pOqlKWHfYlQZcsphjzb1QGQ1PBE8KJOfnVYqc-s2ANLPcmVwgjbzVfMo7FvA5qxpsXxl_UxRfTQ0zUgKYlRj8FLG0lfdyaoLur2JA"/>
+<div class="absolute bottom-1 right-1 bg-inverse-surface/80 text-inverse-on-surface px-1 py-0.2 rounded text-[9px] font-mono leading-none">18m</div>
+</div>
+<div class="flex flex-col min-w-0">
+<a class="font-headline-sm text-headline-sm font-semibold text-on-surface hover:text-primary transition-colors truncate" href="#">Pengantar Formula dan Interpretasi</a>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-outline">movie</span>
+<span class="font-code-inline text-code-inline text-outline truncate max-w-xs">logika_m1_formula_interpretasi.mp4</span>
+<span class="text-outline-variant text-body-sm font-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">4 segmen · 12 soal</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">
+                Logika Proposisi
+              </span>
+</td>
+<td class="py-4 px-4 font-code-inline text-code-inline text-on-surface">
+              18:42
+            </td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm bg-tertiary-fixed/30 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span>Diterbitkan</span>
+</span>
+</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-on-surface-variant">
+              3 Okt 2026
+            </td>
+<td class="py-4 px-5 text-right">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-base">edit</span>
+<span>Sunting</span>
+</button>
+</td>
+</tr>
+<!-- Baris 2: Siap Diperiksa -->
+<tr class="unit-row hover:bg-surface-container-low/60 transition-colors" data-materi="Sistem Deduksi Proposisi" data-status="siap-diperiksa" data-title="modus ponens dalam sistem hilbert">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3.5">
+<div class="relative w-16 h-10 rounded-md overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up pedagogical blackboard vector illustration showing axiomatic proof derivation and Modus Ponens deduction schema in formal mathematical logic, sharp chalk-white typography on dark technical slate surface with soft warm amber highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTeUHVaGjmGmoXgVrewRkOjhAz_l98R6cdRwQmhGLPR4W1llpdEnvda-KFrXi-osFFE6a05Q6r73wvr81KHN607GY_9jOYdep0uyukzoSRWRSXiiH9NUceynwjouiYV3TlaOpcuawYRRbaw4D2Gxfv81CzTyJRROnH1lfg8FGq1R6U_KWj22bWC1YNMexDdYjAJM9Js2jFUiGAXbkD3o7Ibo5zKEIZQJuH6zJueidZznzmDOox0fqVfQ"/>
+<div class="absolute bottom-1 right-1 bg-inverse-surface/80 text-inverse-on-surface px-1 py-0.2 rounded text-[9px] font-mono leading-none">24m</div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<a class="font-headline-sm text-headline-sm font-semibold text-on-surface hover:text-primary transition-colors truncate" href="#">Modus Ponens dalam Sistem Hilbert</a>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-primary-fixed text-on-primary-fixed uppercase tracking-wider">9/12 diperiksa</span>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-outline">movie</span>
+<span class="font-code-inline text-code-inline text-outline truncate max-w-xs">logika_m4_modus_ponens.mp4</span>
+<span class="text-outline-variant text-body-sm font-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">4 segmen · 12 soal</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">
+                Sistem Deduksi Proposisi
+              </span>
+</td>
+<td class="py-4 px-4 font-code-inline text-code-inline text-on-surface">
+              24:10
+            </td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm bg-secondary-fixed/40 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Siap diperiksa</span>
+</span>
+</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-on-surface-variant">
+              8 Okt 2026
+            </td>
+<td class="py-4 px-5 text-right">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md shadow-sm hover:opacity-90 active:scale-[0.99] transition-all" type="button">
+<span class="material-symbols-outlined text-base">fact_check</span>
+<span>Periksa Hasil</span>
+</button>
+</td>
+</tr>
+<!-- Baris 3: Sedang Disiapkan -->
+<tr class="unit-row hover:bg-surface-container-low/60 transition-colors" data-materi="Logika Proposisi" data-status="sedang-disiapkan" data-title="tableaux untuk menguji ekuivalensi">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3.5">
+<div class="relative w-16 h-10 rounded-md overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Modern geometric graph tree diagram illustrating semantic semantic tableaux logic branching methods with branching nodes, blue algorithmic lines on clean white background, high-end educational user interface graphic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATQd1Zf2X6tU2atlv_gJJmYVuthRmql_njsCOSROr_5FkZYuLnxse2njRu_vl8Z-UUB_bpWATYmI88Qz5-ILXP9RApPDhvRiSNAlowBpFtAsjEza-N0sMO9Jek6aV0lzsQVYHuRbZn0ivH-70OxH3IpuE8-AvR4bXJrHdL6zLoViGDcyvftqsbmwJvh08Hl-qnTbcXOpI8WLnVKKsa9xdZEvd7HFPQ0KYK-TvP0-0XUlxMb0x2iTU3uQ"/>
+<div class="absolute inset-0 bg-inverse-surface/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-base animate-spin">progress_activity</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0">
+<a class="font-headline-sm text-headline-sm font-semibold text-on-surface hover:text-primary transition-colors truncate" href="#">Tableaux untuk Menguji Ekuivalensi</a>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-outline">movie</span>
+<span class="font-code-inline text-code-inline text-outline truncate max-w-xs">logika_m3_tableaux_ekuivalensi.mp4</span>
+<span class="text-outline-variant text-body-sm font-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">Segmentasi berjalan</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">
+                Logika Proposisi
+              </span>
+</td>
+<td class="py-4 px-4 font-code-inline text-code-inline text-on-surface">
+              21:05
+            </td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm bg-primary-fixed/60 text-on-primary-fixed-variant">
+<svg class="animate-spin h-3.5 w-3.5 text-primary" fill="none" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+<span>Sedang disiapkan</span>
+</span>
+</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-on-surface-variant">
+              9 Okt 2026
+            </td>
+<td class="py-4 px-5 text-right">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-base">visibility</span>
+<span>Lihat Status</span>
+</button>
+</td>
+</tr>
+<!-- Baris 4: Gagal Disiapkan -->
+<tr class="unit-row hover:bg-surface-container-low/60 transition-colors" data-materi="Sistem Deduksi Proposisi" data-status="gagal-disiapkan" data-title="aturan gentzen pengantar">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3.5">
+<div class="relative w-16 h-10 rounded-md overflow-hidden bg-error-container/40 shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-xl">error_outline</span>
+</div>
+<div class="flex flex-col min-w-0">
+<a class="font-headline-sm text-headline-sm font-semibold text-on-surface hover:text-primary transition-colors truncate" href="#">Aturan Gentzen: Pengantar</a>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-outline">movie</span>
+<span class="font-code-inline text-code-inline text-outline truncate max-w-xs">logika_m5_gentzen_pengantar.mp4</span>
+<span class="text-outline-variant text-body-sm font-body-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">Gagal di tahap transkripsi</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">
+                Sistem Deduksi Proposisi
+              </span>
+</td>
+<td class="py-4 px-4 font-code-inline text-code-inline text-outline">
+              —
+            </td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-sm text-label-sm bg-error-container text-on-error-container">
+<span class="material-symbols-outlined text-xs">close</span>
+<span>Gagal disiapkan</span>
+</span>
+</td>
+<td class="py-4 px-4 font-body-sm text-body-sm text-on-surface-variant">
+              9 Okt 2026
+            </td>
+<td class="py-4 px-5 text-right">
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface-container-lowest text-error font-label-md text-label-md shadow-sm hover:bg-error-container/30 transition-colors" type="button">
+<span class="material-symbols-outlined text-base">refresh</span>
+<span>Lihat Status</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State (Tersembunyi bila ada data) -->
+<div class="hidden py-12 px-6 flex-col items-center justify-center text-center" id="empty-state">
+<div class="w-14 h-14 rounded-full bg-surface-container-high flex items-center justify-center text-outline mb-3">
+<span class="material-symbols-outlined text-2xl">search_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Unit tidak ditemukan</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-1">Tidak ada unit pembelajaran yang sesuai dengan kriteria pencarian atau filter yang dipilih.</p>
+<button class="mt-4 px-4 py-2 bg-surface-container rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-variant transition-colors" id="reset-filter-btn" type="button">
+        Reset Filter
+      </button>
+</div>
+<!-- Footer Tabel: Pagination -->
+<div class="bg-surface-container-lowest px-5 py-4 border-t border-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+        Menampilkan <span class="font-semibold text-on-surface">1-4</span> dari <span class="font-semibold text-on-surface">4</span> unit
+      </div>
+<div class="flex items-center gap-1.5">
+<button class="h-9 px-3 rounded-lg text-outline font-label-md text-label-md bg-surface-container-low opacity-50 cursor-not-allowed inline-flex items-center gap-1" disabled="" type="button">
+<span class="material-symbols-outlined text-base">chevron_left</span>
+<span>Sebelumnya</span>
+</button>
+<button class="w-9 h-9 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center shadow-sm" type="button">
+          1
+        </button>
+<button class="h-9 px-3 rounded-lg text-outline font-label-md text-label-md bg-surface-container-low opacity-50 cursor-not-allowed inline-flex items-center gap-1" disabled="" type="button">
+<span>Berikutnya</span>
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Petunjuk Alur Kerja Singkat (Utility Info Panel) -->
+<div class="bg-surface-container-low/70 rounded-xl p-5 mb-2">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex items-start gap-3.5">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-lg">info</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">Alur Penyiapan Unit dari Video Kuliah</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Satu video kuliah utuh ditranskripsi dengan penanda waktu, lalu dibagi menjadi segmen per subtopik. Untuk setiap segmen, sistem menyusun draf <strong>3 soal pilihan ganda</strong> beserta pembahasannya dan memvalidasi strukturnya. Semua soal wajib diperiksa dosen pada unit bertanda <strong>Siap diperiksa</strong>; hanya soal yang disetujui yang diterbitkan ke mahasiswa.
+          </p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-2">
+<a class="font-label-md text-label-md text-primary hover:underline inline-flex items-center gap-1" href="#">
+<span>Panduan Pengampu</span>
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Micro-interaction JS untuk Filter Realtime -->
+<script>
+    (function() {
+      const searchInput = document.getElementById('search-input');
+      const statusSelect = document.getElementById('filter-status');
+      const materiSelect = document.getElementById('filter-materi');
+      const tableRows = document.querySelectorAll('.unit-row');
+      const counterText = document.getElementById('unit-count-text');
+      const emptyState = document.getElementById('empty-state');
+      const resetBtn = document.getElementById('reset-filter-btn');
+
+      function filterUnits() {
+        const query = searchInput.value.toLowerCase().trim();
+        const selectedStatus = statusSelect.value;
+        const selectedMateri = materiSelect.value;
+
+        let visibleCount = 0;
+
+        tableRows.forEach(row => {
+          const rowTitle = row.getAttribute('data-title') || '';
+          const rowStatus = row.getAttribute('data-status') || '';
+          const rowMateri = row.getAttribute('data-materi') || '';
+
+          const matchQuery = !query || rowTitle.includes(query);
+          const matchStatus = selectedStatus === 'all' || rowStatus === selectedStatus;
+          const matchMateri = selectedMateri === 'all' || rowMateri === selectedMateri;
+
+          if (matchQuery && matchStatus && matchMateri) {
+            row.style.display = '';
+            visibleCount++;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        counterText.textContent = `Menampilkan ${visibleCount} unit pembelajaran`;
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+
+      if (searchInput && statusSelect && materiSelect) {
+        searchInput.addEventListener('input', filterUnits);
+        statusSelect.addEventListener('change', filterUnits);
+        materiSelect.addEventListener('change', filterUnits);
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          statusSelect.value = 'all';
+          materiSelect.value = 'all';
+          filterUnits();
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>
