@@ -229,6 +229,9 @@ __marimo__/
 # Bobot model dan artefak training (adapter 160 MB > batas 100 MB GitHub; simpan di Drive)
 Model/
 model/
+# Pengecualian: folder kode bernama model/ (bukan bobot). Bobot tetap diabaikan oleh pola ekstensi di bawah.
+!src/levelearn/qg_worker/model/
+!src/levelearn/Mobile-LeveLearn-main/Mobile-LeveLearn-main/lib/model/
 *.safetensors
 *.bin
 *.pt
