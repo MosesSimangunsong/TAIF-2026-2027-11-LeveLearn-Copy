@@ -20,6 +20,10 @@ import AssessmentResponse from './pages/AssessmentResponse';
 import DetailResponse from './pages/DetailResponse';
 import AssignmentResponse from './pages/AssignmentResponse';
 import SignIn from './pages/Authentication/SignIn';
+import VideoList from './pages/Video/VideoList';
+import VideoUpload from './pages/Video/VideoUpload';
+import VideoStatus from './pages/Video/VideoStatus';
+import VideoReview from './pages/Video/VideoReview';
 
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
@@ -83,6 +87,33 @@ function App() {
                     <>
                       <PageTitle title="Material" />
                       <Material />
+                    </>
+                  }
+                />
+                <Route
+                  path="/course/:courseId/chapter/:chapterId/video/new"
+                  element={
+                    <>
+                      <PageTitle title="Tambah Video" />
+                      <VideoUpload />
+                    </>
+                  }
+                />
+                <Route
+                  path="/course/:courseId/video/:id/status"
+                  element={
+                    <>
+                      <PageTitle title="Status Video" />
+                      <VideoStatus />
+                    </>
+                  }
+                />
+                <Route
+                  path="/course/:courseId/video/:id/review"
+                  element={
+                    <>
+                      <PageTitle title="Review Draf Soal" />
+                      <VideoReview />
                     </>
                   }
                 />
@@ -164,6 +195,42 @@ function App() {
                     <>
                       <PageTitle title="Trades" />
                       <Trade />
+                    </>
+                  }
+                />
+                <Route
+                  path="/videos"
+                  element={
+                    <>
+                      <PageTitle title="Video Pembelajaran" />
+                      <VideoList />
+                    </>
+                  }
+                />
+                <Route
+                  path="/videos/new"
+                  element={
+                    <>
+                      <PageTitle title="Tambah Video" />
+                      <VideoUpload />
+                    </>
+                  }
+                />
+                <Route
+                  path="/videos/:id/status"
+                  element={
+                    <>
+                      <PageTitle title="Status Video" />
+                      <VideoStatus />
+                    </>
+                  }
+                />
+                <Route
+                  path="/videos/:id/review"
+                  element={
+                    <>
+                      <PageTitle title="Review Draf Soal" />
+                      <VideoReview />
                     </>
                   }
                 />

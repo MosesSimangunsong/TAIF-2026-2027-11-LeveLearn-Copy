@@ -228,6 +228,35 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
               </li>
               {/* <!-- Menu Item Chapter --> */}
 
+              {/* <!-- Menu Item Video Pembelajaran --> */}
+              <li>
+                <NavLink
+                  to="/videos"
+                  className={({ isActive }) =>
+                    `group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
+                      isActive || pathname.startsWith('/videos') ? 'bg-graydark dark:bg-meta-4' : ''
+                    }`
+                  }
+                >
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect x="2" y="5" width="14" height="14" rx="2" />
+                    <path d="M16 10l6-3v10l-6-3z" />
+                  </svg>
+                  Video Pembelajaran
+                </NavLink>
+              </li>
+              {/* <!-- Menu Item Video Pembelajaran --> */}
+
               {/* <!-- Menu Item Material --> */}
               {/* <li>
                 <NavLink
