@@ -1,0 +1,327 @@
+{
+  "catatan_rancangan": "Satu kelompok, tes sebelum–sesudah, tanpa kelompok kontrol; perubahan skor tidak dapat diatribusikan pada model atau AE saja (proposal §3.8.4).",
+  "jumlah": {
+    "dialokasikan": 13,
+    "pasangan_lengkap": 11,
+    "data_hilang": 2
+  },
+  "data_hilang": [
+    {
+      "kode_peserta": "P004",
+      "kelas": "IF1",
+      "urutan": "A-B",
+      "alasan": "tidak mengikuti tes akhir"
+    },
+    {
+      "kode_peserta": "P010",
+      "kelas": "IF2",
+      "urutan": "B-A",
+      "alasan": "sakit pada hari pengukuran"
+    }
+  ],
+  "keseluruhan": {
+    "awal": {
+      "n": 11,
+      "rerata": 50.0,
+      "median": 50.0,
+      "sd": 16.67,
+      "min": 25.0,
+      "q1": 45.83,
+      "q3": 54.17,
+      "maks": 83.33
+    },
+    "akhir": {
+      "n": 11,
+      "rerata": 75.0,
+      "median": 75.0,
+      "sd": 9.86,
+      "min": 58.33,
+      "q1": 70.83,
+      "q3": 75.0,
+      "maks": 91.67
+    },
+    "perubahan": {
+      "n": 11,
+      "rerata": 25.0,
+      "median": 25.0,
+      "sd": 17.87,
+      "min": -8.33,
+      "q1": 16.67,
+      "q3": 37.5,
+      "maks": 50.0
+    }
+  },
+  "uji_berpasangan": {
+    "n": 11,
+    "df": 10,
+    "rerata_perubahan": 25.0,
+    "t": 4.639,
+    "p_dua_sisi": 0.0009,
+    "ik95_bawah": 12.99,
+    "ik95_atas": 37.01,
+    "dz_cohen": 1.4
+  },
+  "per_urutan": {
+    "A-B": {
+      "awal": {
+        "n": 6,
+        "rerata": 47.22,
+        "median": 50.0,
+        "sd": 13.61,
+        "min": 25.0,
+        "q1": 43.75,
+        "q3": 50.0,
+        "maks": 66.67
+      },
+      "akhir": {
+        "n": 6,
+        "rerata": 77.78,
+        "median": 75.0,
+        "sd": 12.55,
+        "min": 58.33,
+        "q1": 75.0,
+        "q3": 87.5,
+        "maks": 91.67
+      },
+      "perubahan": {
+        "n": 6,
+        "rerata": 30.56,
+        "median": 29.17,
+        "sd": 14.59,
+        "min": 8.33,
+        "q1": 25.0,
+        "q3": 39.58,
+        "maks": 50.0
+      }
+    },
+    "B-A": {
+      "awal": {
+        "n": 5,
+        "rerata": 53.33,
+        "median": 50.0,
+        "sd": 20.92,
+        "min": 25.0,
+        "q1": 50.0,
+        "q3": 58.33,
+        "maks": 83.33
+      },
+      "akhir": {
+        "n": 5,
+        "rerata": 71.67,
+        "median": 75.0,
+        "sd": 4.56,
+        "min": 66.67,
+        "q1": 66.67,
+        "q3": 75.0,
+        "maks": 75.0
+      },
+      "perubahan": {
+        "n": 5,
+        "rerata": 18.33,
+        "median": 16.67,
+        "sd": 20.75,
+        "min": -8.33,
+        "q1": 16.67,
+        "q3": 16.67,
+        "maks": 50.0
+      }
+    }
+  },
+  "per_bentuk": {
+    "A": {
+      "n": 11,
+      "rerata": 58.33,
+      "median": 66.67,
+      "sd": 16.24,
+      "min": 25.0,
+      "q1": 50.0,
+      "q3": 70.83,
+      "maks": 75.0
+    },
+    "B": {
+      "n": 11,
+      "rerata": 66.67,
+      "median": 75.0,
+      "sd": 20.41,
+      "min": 25.0,
+      "q1": 54.17,
+      "q3": 79.17,
+      "maks": 91.67
+    }
+  },
+  "per_kelas": {
+    "IF1": {
+      "awal": {
+        "n": 6,
+        "rerata": 55.56,
+        "median": 50.0,
+        "sd": 14.59,
+        "min": 41.67,
+        "q1": 50.0,
+        "q3": 56.25,
+        "maks": 83.33
+      },
+      "akhir": {
+        "n": 6,
+        "rerata": 76.39,
+        "median": 75.0,
+        "sd": 8.19,
+        "min": 66.67,
+        "q1": 75.0,
+        "q3": 75.0,
+        "maks": 91.67
+      },
+      "perubahan": {
+        "n": 6,
+        "rerata": 20.83,
+        "median": 20.83,
+        "sd": 18.82,
+        "min": -8.33,
+        "q1": 16.67,
+        "q3": 25.0,
+        "maks": 50.0
+      }
+    },
+    "IF2": {
+      "awal": {
+        "n": 5,
+        "rerata": 43.33,
+        "median": 50.0,
+        "sd": 18.07,
+        "min": 25.0,
+        "q1": 25.0,
+        "q3": 50.0,
+        "maks": 66.67
+      },
+      "akhir": {
+        "n": 5,
+        "rerata": 73.33,
+        "median": 75.0,
+        "sd": 12.36,
+        "min": 58.33,
+        "q1": 66.67,
+        "q3": 75.0,
+        "maks": 91.67
+      },
+      "perubahan": {
+        "n": 5,
+        "rerata": 30.0,
+        "median": 33.33,
+        "sd": 17.28,
+        "min": 8.33,
+        "q1": 16.67,
+        "q3": 41.67,
+        "maks": 50.0
+      }
+    }
+  },
+  "perubahan_per_dimensi_benar": {
+    "konsep": {
+      "n": 11,
+      "rerata": 0.73,
+      "median": 1,
+      "sd": 1.56,
+      "min": -2,
+      "q1": -0.5,
+      "q3": 2.0,
+      "maks": 3
+    },
+    "penerapan": {
+      "n": 11,
+      "rerata": 1.09,
+      "median": 1,
+      "sd": 1.51,
+      "min": -1,
+      "q1": 0.0,
+      "q3": 2.0,
+      "maks": 3
+    },
+    "analisis": {
+      "n": 11,
+      "rerata": 1.18,
+      "median": 1,
+      "sd": 1.08,
+      "min": 0,
+      "q1": 0.0,
+      "q3": 2.0,
+      "maks": 3
+    }
+  },
+  "bentuk_tidak_sesuai_alokasi": [],
+  "kejelasan": {
+    "n_responden": 11,
+    "per_butir": {
+      "k1": {
+        "pernyataan": "Bahasa dan istilah pembahasan jelas",
+        "n": 11,
+        "distribusi": {
+          "1": 0,
+          "2": 0,
+          "3": 4,
+          "4": 3,
+          "5": 4
+        },
+        "rerata": 4.0,
+        "median": 4,
+        "persen_setuju_4_5": 63.6
+      },
+      "k2": {
+        "pernyataan": "Langkah pembahasan mudah diikuti",
+        "n": 11,
+        "distribusi": {
+          "1": 0,
+          "2": 0,
+          "3": 2,
+          "4": 5,
+          "5": 4
+        },
+        "rerata": 4.18,
+        "median": 4,
+        "persen_setuju_4_5": 81.8
+      },
+      "k3": {
+        "pernyataan": "Alasan kunci jawaban jelas",
+        "n": 11,
+        "distribusi": {
+          "1": 0,
+          "2": 0,
+          "3": 3,
+          "4": 2,
+          "5": 6
+        },
+        "rerata": 4.27,
+        "median": 5,
+        "persen_setuju_4_5": 72.7
+      },
+      "k4": {
+        "pernyataan": "Alasan pengecoh berguna",
+        "n": 10,
+        "distribusi": {
+          "1": 0,
+          "2": 0,
+          "3": 5,
+          "4": 2,
+          "5": 3
+        },
+        "rerata": 3.8,
+        "median": 3.5,
+        "persen_setuju_4_5": 50.0
+      },
+      "k5": {
+        "pernyataan": "Pembahasan mudah dihubungkan dengan sumber video",
+        "n": 11,
+        "distribusi": {
+          "1": 0,
+          "2": 0,
+          "3": 2,
+          "4": 2,
+          "5": 7
+        },
+        "rerata": 4.45,
+        "median": 5,
+        "persen_setuju_4_5": 81.8
+      }
+    }
+  },
+  "uji_berpasangan_keterangan": "disajikan karena n pasangan >= 10"
+}

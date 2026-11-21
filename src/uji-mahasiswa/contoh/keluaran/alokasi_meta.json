@@ -1,0 +1,19 @@
+{
+  "seed": "contoh-2026",
+  "metode": "per kelas: urutkan kode, random.Random(f'{seed}:{kelas}').shuffle, separuh A-B / separuh B-A, sisa ganjil acak",
+  "waktu_utc": "2026-11-19T12:01:08+00:00",
+  "python": "3.11.9",
+  "masukan": "contoh/peserta.csv",
+  "masukan_sha256": "734daa628443482401a755b68957b163351c3206285aaf856fea18f4f572cc3b",
+  "jumlah_peserta": 13,
+  "per_kelas": {
+    "IF1": {
+      "A-B": 4,
+      "B-A": 3
+    },
+    "IF2": {
+      "A-B": 3,
+      "B-A": 3
+    }
+  }
+}

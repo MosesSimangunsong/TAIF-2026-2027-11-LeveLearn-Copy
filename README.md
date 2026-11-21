@@ -33,7 +33,8 @@ Penelitian ini membangkitkan soal pilihan ganda (*Question Generation*, QG) bese
 │   └── proposal/           Proposal per bab (Markdown)
 ├── src/
 │   ├── finetuning-qg-ae/   Skrip, data pilot, notebook, dan hasil run fine-tuning
-│   └── levelearn/          Aplikasi LeveLearn (Backend, Frontend Web, Mobile, ML Service, Essay Grader)
+│   ├── levelearn/          Aplikasi LeveLearn (Backend, Frontend Web, Mobile, ML Service, Essay Grader)
+│   └── uji-mahasiswa/      Skrip alokasi urutan tes, penskoran, dan analisis uji mahasiswa
 └── tests/
 ```
 
