@@ -4,7 +4,13 @@ import PlaceholderImg from '../images/placeholder-image.png';
 import DataTable from 'datatables.net-react';
 import api from '../api/api';
 import { CourseDto } from '../dto/CourseDto';
-import { AddChapterDto, ChapterDto, UpdateChapterDto } from '../dto/ChapterDto';
+import {
+  AddChapterDto,
+  CHAPTER_TYPE_LABELS,
+  ChapterDto,
+  ChapterType,
+  UpdateChapterDto,
+} from '../dto/ChapterDto';
 import DT from 'datatables.net-dt';
 import Swal from 'sweetalert2';
 
@@ -29,7 +35,9 @@ const CourseDetail: React.FC = () => {
     name: '',
     description: '',
     courseId: Number(id),
+    type: 'REGULAR',
   });
+  const [chapterType, setChapterType] = useState<ChapterType>('REGULAR');
   const [name, setName] = useState<string>();
   const [desc, setDesc] = useState<string>();
 
@@ -76,6 +84,7 @@ const CourseDetail: React.FC = () => {
   const handleClearForm = () => {
     setName(undefined);
     setDesc(undefined);
+    setChapterType('REGULAR');
     setIsEditModalOpen(false);
     setIsAddModalOpen(false);
   };
@@ -104,6 +113,7 @@ const CourseDetail: React.FC = () => {
       name: name!,
       description: desc!,
       courseId: Number(id),
+      type: chapterType,
     };
     try {
       await api.post('/chapter', payload);
@@ -225,6 +235,21 @@ const CourseDetail: React.FC = () => {
     },
     { data: 'level', title: 'Chapter' },
     {
+      data: 'type',
+      title: 'Jenis',
+      createdCell: (cell: HTMLTableCellElement, cellData: ChapterType | undefined) => {
+        const type: ChapterType = cellData === 'VIDEO' ? 'VIDEO' : 'REGULAR';
+        cell.innerHTML = '';
+        const badge = document.createElement('span');
+        badge.className =
+          type === 'VIDEO'
+            ? 'inline-flex rounded-full bg-primary bg-opacity-10 py-1 px-3 text-sm font-medium text-primary'
+            : 'inline-flex rounded-full bg-gray-2 py-1 px-3 text-sm font-medium text-black dark:bg-meta-4 dark:text-white';
+        badge.textContent = CHAPTER_TYPE_LABELS[type];
+        cell.appendChild(badge);
+      },
+    },
+    {
       data: null,
       title: 'Actions',
       orderable: false,
@@ -299,9 +324,21 @@ const CourseDetail: React.FC = () => {
           () => handleDelete(rowData.id),
         );
 
-        buttonContainer.appendChild(materialButton);
-        buttonContainer.appendChild(assessmentButton);
-        buttonContainer.appendChild(assignmentButton);
+        if (rowData.type === 'VIDEO') {
+          // ADR-0019: chapter Materi Video hanya punya tombol Tambah video.
+          // Daftar semua video dibuka dari menu "Video Pembelajaran" di sidebar.
+          const addVideoButton = createButton(
+            'bg-success',
+            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>`,
+            'Tambah video',
+            () => navigate(`/course/${id}/chapter/${rowData.id}/video/new`),
+          );
+          buttonContainer.appendChild(addVideoButton);
+        } else {
+          buttonContainer.appendChild(materialButton);
+          buttonContainer.appendChild(assessmentButton);
+          buttonContainer.appendChild(assignmentButton);
+        }
         buttonContainer.appendChild(editButton);
         buttonContainer.appendChild(deleteButton);
 
@@ -396,7 +433,8 @@ const CourseDetail: React.FC = () => {
                 { targets: 0, width: '20%' },
                 { targets: 1, width: '40%' },
                 { targets: 2, width: '10%' },
-                { targets: 3, width: '15%' },
+                { targets: 3, width: '10%' },
+                { targets: 4, width: '15%' },
               ],
             }}
           />
@@ -447,6 +485,43 @@ const CourseDetail: React.FC = () => {
                     onChange={(e) => setDesc(e.target.value)}
                     className="w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                   />
+                </div>
+
+                <div className="mb-4">
+                  <span className="mb-3 block text-black dark:text-white">
+                    Jenis chapter
+                  </span>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {(['REGULAR', 'VIDEO'] as ChapterType[]).map((t) => (
+                      <label
+                        key={t}
+                        className={`flex cursor-pointer flex-col rounded-lg border-[1.5px] p-4 ${
+                          chapterType === t
+                            ? 'border-primary bg-primary bg-opacity-5'
+                            : 'border-stroke dark:border-form-strokedark'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 font-medium text-black dark:text-white">
+                          <input
+                            type="radio"
+                            name="chapterType"
+                            value={t}
+                            checked={chapterType === t}
+                            onChange={() => setChapterType(t)}
+                          />
+                          {CHAPTER_TYPE_LABELS[t]}
+                        </span>
+                        <span className="mt-1 text-sm text-bodydark2">
+                          {t === 'REGULAR'
+                            ? 'Materi teks, kuis, dan tugas seperti biasa.'
+                            : 'Video diunggah, soal dan pembahasan dibuat AI lalu diperiksa dosen.'}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-xs text-bodydark2">
+                    Jenis chapter tidak dapat diubah setelah disimpan.
+                  </p>
                 </div>
 
                 <div className="flex justify-end mt-6">
