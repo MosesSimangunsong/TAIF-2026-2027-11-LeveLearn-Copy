@@ -1,2 +1,6 @@
 node_modules
 .env
+# Media unggahan video/frame (LV-003)
+media/
+# src/lib berisi kode backend (aturan lib/ di .gitignore akar ditujukan untuk Python)
+!src/lib/

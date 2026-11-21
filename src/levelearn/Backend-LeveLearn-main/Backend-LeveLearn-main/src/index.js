@@ -21,6 +21,11 @@ const userTradeRoutes = require("./routes/UserTradeRouter.js");
 const activityRoute = require('./routes/ActivityRoute');
 const certificateRoutes = require("./routes/CertificateRouter");
 const friendsRoutes = require("./routes/FriendsRouter");
+const videoRoutes = require("./routes/VideoRouter");
+const reviewRoutes = require("./routes/ReviewRouter");
+const studentRoutes = require("./routes/StudentRouter");
+const workerRoutes = require("./routes/WorkerRouter");
+const workerService = require("./services/WorkerService");
 
 const app = express();
 
@@ -31,6 +36,9 @@ app.use(cors({
     allowedHeaders: "Content-Type, Authorization",
     credentials: true,
 }));
+
+// API worker (X-Worker-Token) dipasang sebelum parser JSON global karena memakai batas body sendiri.
+app.use("/api/worker", workerRoutes);
 
 app.use(express.json({
     verify: (req, res, buf) => {
@@ -65,6 +73,9 @@ app.use("/api", userTradeRoutes);
 app.use("/api", activityRoute);
 app.use("/api/certificate", certificateRoutes);
 app.use("/api", friendsRoutes);
+app.use("/api", videoRoutes);
+app.use("/api", reviewRoutes);
+app.use("/api", studentRoutes);
 
 // Health check
 app.get("/api/ping", (req, res) => {
@@ -96,6 +107,9 @@ function getLanAddresses() {
     }
     return addresses;
 }
+
+// Reaper pekerjaan worker yang heartbeat-nya kedaluwarsa (ADR-0017 §4).
+workerService.startReaper();
 
 app.listen(PORT, HOST, () => {
     console.log(`\n🚀 Server started on Port ${PORT}`);

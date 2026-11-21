@@ -89,6 +89,18 @@ This backend application serves as the core logic for a gamified learning platfo
     nodemon run dev
     ```
 
+## Pengujian (pipeline video)
+
+Butuh PostgreSQL dev sesuai `.env`, FFmpeg/ffprobe di PATH, dan (untuk uji end-to-end) venv worker `../../qg_worker/.venv`.
+
+| Perintah | Isi |
+|---|---|
+| `npm run test:pipeline` | uji unit aturan pipeline (tanpa database) |
+| `npm run test:review-db` · `test:reprocess-db` · `test:student-db` | uji integrasi layanan terhadap database dev |
+| `npm run test:e2e-310` | uji integrasi HTTP end-to-end skenario Tabel 3.10 proposal (LV-026): menjalankan server di port 7031 dan worker Python mode tiruan |
+
+Uji berbasis database membuat course/video uji sendiri lalu menghapusnya, dan menolak berjalan bila ada job `QUEUED` milik video lain. Hasil terakhir: `docs/log-eksperimen/uji-integrasi-tabel-3-10.md`.
+
 ## API Documentation
 
 Base URL:

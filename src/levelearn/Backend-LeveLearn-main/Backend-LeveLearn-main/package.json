@@ -6,7 +6,14 @@
   "scripts": {
     "dev": "node --watch --env-file=.env ./src/index.js",
     "start": "node ./src/index.js",
-    "test": "nodemon index.js"
+    "test": "nodemon index.js",
+    "test:pipeline": "node --test src/lib/__tests__/wordCount.test.js src/lib/__tests__/segmentValidator.test.js src/lib/__tests__/reviewValidation.test.js src/lib/__tests__/versioning.test.js src/lib/__tests__/generation.test.js src/lib/__tests__/publication.test.js src/lib/__tests__/practice.test.js src/lib/__tests__/stageTimings.test.js src/lib/__tests__/opsReport.test.js src/lib/__tests__/evalExport.test.js src/lib/__tests__/videoFormat.test.js src/lib/__tests__/chapterProgress.test.js",
+    "test:review-db": "node --test src/services/__tests__/ReviewService.integration.test.js",
+    "test:reprocess-db": "node --test src/services/__tests__/ReprocessPublish.integration.test.js",
+    "test:student-db": "node --test src/services/__tests__/StudentService.integration.test.js",
+    "test:e2e-310": "node --test --test-concurrency=1 tests/integration/table310.e2e.test.js",
+    "export:eval": "node scripts/export-eval.js",
+    "seed:logika": "node --env-file=.env scripts/seed-logika.js"
   },
   "author": "charlos",
   "license": "ISC",
