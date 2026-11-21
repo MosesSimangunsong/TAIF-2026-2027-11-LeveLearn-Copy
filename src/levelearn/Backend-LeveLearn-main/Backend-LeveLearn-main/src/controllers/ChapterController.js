@@ -33,7 +33,7 @@ const createChapter = async (req, res) => {
         const chapter = await chapterService.createChapter(newData);
         res.status(201).json({message: `Successfully create new chapter ${newData.name}`, chapter: chapter});
     } catch (error) {
-        res.status(500).json({ message: "Failed to create new chapter", data: error.message });
+        res.status(error.status || 500).json({ message: error.status ? error.message : "Failed to create new chapter", data: error.message });
         console.log(error.message);
         
     }
@@ -49,7 +49,7 @@ const updateChapter = async (req, res) => {
         const updateChapter = await chapterService.updateChapter(id, updateData);
         res.status(200).json({message: "Successfully updated chapter", chapter: updateChapter});
     } catch (error) {
-        res.status(500).json({ message: "Failed to update chapter", detail: error.message });
+        res.status(error.status || 500).json({ message: error.status ? error.message : "Failed to update chapter", detail: error.message });
         console.log(error.message);
         
     }

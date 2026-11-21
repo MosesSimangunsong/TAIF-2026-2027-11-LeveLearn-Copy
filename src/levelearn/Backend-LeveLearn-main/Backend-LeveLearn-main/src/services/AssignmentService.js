@@ -1,5 +1,6 @@
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
+const { recomputeCourseProgress } = require("./ProgressService");
 
 exports.getAllAssignments = async () => {
     try {
@@ -102,14 +103,9 @@ exports.submitAssignment = async (statusId, newFileUrl) => {
                 }
             });
 
-            if (userCourse && current.chapter.level === userCourse.currentChapter) {
-                await tx.userCourse.update({
-                    where: { id: userCourse.id },
-                    data: {
-                        currentChapter: { increment: 1 },
-                        progress: Math.min(Math.round((current.chapter.level / 10) * 100), 100) 
-                    },
-                });
+            // ADR-0019: progres = chapter selesai / jumlah chapter (rumus lama level / 10 menganggap 10 chapter).
+            if (userCourse) {
+                await recomputeCourseProgress(tx, current.userId, current.chapter.courseId);
             }
 
             return updatedUserChapter;

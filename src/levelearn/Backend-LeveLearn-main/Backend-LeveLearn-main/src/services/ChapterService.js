@@ -24,7 +24,20 @@ exports.getChapterById = async (id) => {
   }
 };
 
+const CHAPTER_TYPES = ["REGULAR", "VIDEO"];
+
+function statusError(status, message) {
+  const err = new Error(message);
+  err.status = status;
+  return err;
+}
+
 exports.createChapter = async (newData) => {
+  // ADR-0019: jenis chapter dipilih saat dibuat; kosong = Materi Biasa.
+  const type = newData.type === undefined || newData.type === null || newData.type === "" ? "REGULAR" : newData.type;
+  if (!CHAPTER_TYPES.includes(type)) {
+    throw statusError(400, "Jenis chapter harus REGULAR (Materi Biasa) atau VIDEO (Materi Video)");
+  }
   try {
     const lastChapter = await prisma.chapter.findFirst({
       where: { courseId: newData.courseId },
@@ -37,6 +50,7 @@ exports.createChapter = async (newData) => {
     const newChapter = await prisma.chapter.create({
       data: {
         ...newData,
+        type,
         level: newLevel,
       },
     });
@@ -48,6 +62,12 @@ exports.createChapter = async (newData) => {
 };
 
 exports.updateChapter = async (id, updateData) => {
+  if (updateData && updateData.type !== undefined) {
+    const current = await prisma.chapter.findUnique({ where: { id }, select: { type: true } });
+    if (current && updateData.type !== current.type) {
+      throw statusError(400, "Jenis chapter tidak dapat diubah setelah dibuat");
+    }
+  }
   try {
     const chapter = await prisma.chapter.update({
       where: { id },
