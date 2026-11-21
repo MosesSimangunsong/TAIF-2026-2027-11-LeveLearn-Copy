@@ -1,6 +1,6 @@
 # ADR-0016: Potong pita hitam dan pilih frame merata (resolusi pilot)
 
-- **Status:** Sementara (pilot, GPU Colab T4)
+- **Status:** Sementara (pilot, GPU Colab T4); diperbarui 2026-11-15: dedup aktif
 - **Tanggal:** 2026-11-03
 - **Pemicu tinjau ulang:** GPU lebih besar tersedia (IT Del); konfigurasi ini OOM saat training sungguhan; model salah membaca notasi pada frame; video dengan slide yang sering berganti (5 frame per segmen bisa melewatkan slide).
 
@@ -29,3 +29,15 @@ Pemotongan menurunkan token per frame berpita tanpa mengubah skala isi (768 px: 
 
 ## Rujukan
 ADR-0006, ADR-0013; `docs/STATUS.md` (percobaan 1–3); Riset §5.1.
+
+## Pembaruan 2026-11-19: dedup dimatikan (menggantikan pembaruan 2026-11-15)
+- **Bawaan `FRAME_DEDUP_HAMMING=-1` (dedup mati).** Pemilihan frame *worker* pada segmen pilot kembali sama dengan training `pilot_02` (F001/F007/F014/F021/F027), sesuai konsekuensi ADR ini: fungsi pemilihan frame harus sama pada training dan inferensi.
+- Kode dedup (dHash 8×8) tetap ada dan dapat diaktifkan lewat konfigurasi. Ambang dicatat di `modelRun.extra.frameConfig`.
+- **Pemicu tinjau ulang:** dedup boleh diaktifkan lagi (ambang 0 paling aman, lihat catatan di bawah) hanya jika data training berikutnya juga disiapkan dengan `qg_worker/stages/frames.py` memakai ambang yang sama.
+
+## Pembaruan 2026-11-15: dedup frame (keputusan tim, opsi A) — digantikan pembaruan 2026-11-19
+- **Dedup aktif dengan ambang 0** (`FRAME_DEDUP_HAMMING=0`, dHash 8×8). Kandidat diambil tiap `FRAME_INTERVAL_SEC` (5 dtk) di dalam segmen. Frame yang sidik jarinya **identik** dengan frame terakhir yang dipertahankan dibuang. Setelah itu baru dipilih N frame secara merata (pertama dan terakhir selalu ikut). Potong pita dan sisi terpanjang 1024 px tetap seperti keputusan di atas.
+- **Alasan:** video kuliah sering menampilkan slide yang diam lama, sehingga jatah frame tidak boleh habis untuk gambar yang sama. Proposal §2.3.3 mengizinkan pemeriksaan perubahan tampilan pada tahap pilot. Ambang > 0 ditolak karena dHash 8×8 kasar: pada pilot, ambang 5 menyisakan 2 dari 27 frame dan membuang frame akhir yang memuat coretan lengkap.
+- **Catatan keselarasan training–inferensi:** adapter `pilot_02` dilatih **tanpa** dedup (F001/F007/F014/F021/F027). Dengan dedup, pemilihan pada segmen pilot menjadi F001/F009/F014/F022/F027. Ini diterima karena `pilot_02` hanya uji alur, bukan model evaluasi.
+- **Syarat:** data training utama **wajib** disiapkan dengan fungsi pemilihan frame yang sama dengan *worker* (`qg_worker/stages/frames.py`), bukan `prompt_qg_ae.pilih_frame` tanpa dedup. Parameternya (interval, ambang potong pita, ambang dedup, N, sisi terpanjang) dicatat di setiap run.
+- **Pemicu tinjau ulang tambahan:** ambang final ditetapkan setelah uji pendahuluan pada beberapa video data pengembangan, lalu dibekukan sebelum pengujian utama.
