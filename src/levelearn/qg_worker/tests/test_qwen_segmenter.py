@@ -8,8 +8,9 @@ from qg_worker.config import Config
 from qg_worker.model import loader as L
 from qg_worker.stages.base import JobContext, TahapError
 from qg_worker.stages.mock import buat_potongan
-from qg_worker.stages.qwen_segmenter import (QwenSegmenter, bagi_jendela, daerah_milik, gabung_usulan,
-                                             galat_usulan, segmen_dari_batas, validasi_segmen)
+from qg_worker.stages.qwen_segmenter import (QwenSegmenter, bagi_jendela, batasi_durasi, daerah_milik,
+                                             gabung_usulan, galat_usulan, pecah_satu_segmen, segmen_dari_batas,
+                                             validasi_segmen)
 
 from fake_model import FakeLoader, jawab_segmentasi, kode_potongan
 from kontrak import MODEL_RUN_KEYS, galat_segmen
@@ -228,3 +229,128 @@ def test_preflight_memakai_pemuat(pasang):
     fake = pasang(c)
     QwenSegmenter(c).preflight()
     assert fake.siapkan_calls == [False]
+
+
+# ------------------------------------------------------------ batas durasi segmen (ADR-0020)
+def potongan_waktu(panjang: list[float], jeda: list[float] | None = None) -> list[dict]:
+    """Potongan berurutan; `jeda[i]` = detik hening tepat SEBELUM potongan ke-i (jeda[0] diabaikan)."""
+    jeda = jeda or [0.0] * len(panjang)
+    t, hasil = 0.0, []
+    for i, (p, j) in enumerate(zip(panjang, jeda)):
+        t += j if i else 0.0
+        hasil.append({"code": f"T{i + 1:03d}", "startSec": round(t, 2), "endSec": round(t + p, 2), "text": f"k{i}"})
+        t += p
+    return hasil
+
+
+def lama_bagian(chunks, awal, akhir, potong):
+    batas = [awal] + potong + [akhir + 1]
+    return [chunks[b - 1]["endSec"] - chunks[a]["startSec"] for a, b in zip(batas, batas[1:])]
+
+
+def test_pecah_tidak_perlu_bila_dalam_batas():
+    chunks = potongan_waktu([3.0] * 40)                   # 120 dtk
+    assert pecah_satu_segmen(chunks, 0, 39, 120.0) == []
+    assert pecah_satu_segmen(chunks, 0, 39, 0) == []      # 0 = tanpa batas
+    assert pecah_satu_segmen(chunks, 5, 5, 10.0) == []
+
+
+def test_pecah_menjadi_bagian_rata_dan_tidak_melebihi_batas():
+    chunks = potongan_waktu([3.0] * 100)                  # 300 dtk -> 3 bagian ≤ 120
+    potong = pecah_satu_segmen(chunks, 0, 99, 120.0)
+    assert len(potong) == 2 and potong == sorted(set(potong)) and 0 < potong[0] < potong[1] <= 99
+    bagian = lama_bagian(chunks, 0, 99, potong)
+    assert max(bagian) <= 120.0 and abs(sum(bagian) - 300.0) < 1e-6
+
+
+def test_pecah_memilih_jeda_terpanjang_dekat_titik_ideal():
+    # 60 potongan @4 dtk = 240 dtk, maks 130 -> 2 bagian, ideal 120 dtk, toleransi 24 dtk
+    panjang, jeda = [4.0] * 60, [0.0] * 60
+    jeda[28] = 3.0      # potongan ke-28 dimulai ±112+3 dtk: jeda terpanjang di dekat ideal
+    jeda[31] = 1.0
+    jeda[5] = 9.0       # jeda besar tetapi jauh dari titik ideal: tidak boleh dipilih
+    chunks = potongan_waktu(panjang, jeda)
+    (p,) = pecah_satu_segmen(chunks, 0, 59, 130.0)
+    assert p == 28
+    assert lama_bagian(chunks, 0, 59, [p])[0] <= 130.0 and lama_bagian(chunks, 0, 59, [p])[1] <= 130.0
+
+
+def test_pecah_potongan_tunggal_lebih_panjang_dari_batas_tidak_macet():
+    chunks = potongan_waktu([500.0, 5.0, 5.0, 5.0])
+    potong = pecah_satu_segmen(chunks, 0, 3, 100.0)       # mustahil dipenuhi: tidak boleh error / macet
+    assert all(0 < p <= 3 for p in potong) and potong == sorted(set(potong))
+
+
+@pytest.mark.parametrize("maks", [60.0, 120.0, 240.0])
+def test_pecah_properti_semua_bagian_dalam_batas(maks):
+    import random
+    rnd = random.Random(7)
+    panjang = [rnd.uniform(1.0, 8.0) for _ in range(400)]
+    jeda = [rnd.choice([0.0, 0.0, 0.4, 1.5]) for _ in range(400)]
+    chunks = potongan_waktu(panjang, jeda)
+    potong = pecah_satu_segmen(chunks, 0, 399, maks)
+    assert potong == sorted(set(potong)) and all(0 < p <= 399 for p in potong)
+    bagian = lama_bagian(chunks, 0, 399, potong)
+    assert max(bagian) <= maks + 1e-6, bagian
+    assert len(bagian) >= -(-(chunks[-1]["endSec"] - chunks[0]["startSec"]) // maks)   # tidak kurang dari ceil(durasi/maks)
+
+
+@pytest.mark.parametrize("seed", range(12))
+def test_pecah_potongan_panjang_dibanding_batas_tetap_dalam_batas(seed):
+    """Regresi: pembagian rata ke ceil(durasi/maks) bagian bisa mustahil bila potongan panjang dibanding batas;
+    jalur cadangan harus tetap menjamin batas selama tiap potongan sendiri <= batas."""
+    import random
+    rnd = random.Random(seed)
+    panjang = [rnd.uniform(5.0, 30.0) for _ in range(300)]
+    jeda = [rnd.choice([0.0, 0.3, 1.0, 3.0]) for _ in range(300)]
+    chunks = potongan_waktu(panjang, jeda)
+    for maks in (60.0, 90.0, 240.0):
+        potong = pecah_satu_segmen(chunks, 0, 299, maks)
+        assert potong == sorted(set(potong)) and all(0 < p <= 299 for p in potong)
+        assert max(lama_bagian(chunks, 0, 299, potong)) <= maks + 1e-6, (seed, maks)
+
+
+def test_batasi_durasi_menamai_bagian_dan_membiarkan_segmen_pendek():
+    chunks = potongan_waktu([3.0] * 150)                  # 450 dtk
+    batas, topik = [0, 20], {0: "Pendahuluan", 20: "Inti"}     # segmen 1 = 60 dtk, segmen 2 = 390 dtk
+    baru, topik_baru, catatan = batasi_durasi(chunks, batas, topik, 150.0)
+    assert baru[0] == 0 and baru[1] == 20 and len(baru) == 2 + 2   # segmen 2 -> 3 bagian
+    assert topik_baru[0] == "Pendahuluan"
+    assert [topik_baru[b] for b in baru[1:]] == [f"Inti (bagian {i}/3)" for i in (1, 2, 3)]
+    assert len(catatan) == 1 and catatan[0]["parts"] == 3 and catatan[0]["startChunk"] == "T021"
+    assert catatan[0]["durationSec"] == 390.0 and len(catatan[0]["cutBefore"]) == 2
+    assert batasi_durasi(chunks, batas, topik, 0)[0] == batas       # 0 = nonaktif
+
+
+def test_segmen_model_terlalu_panjang_dibelah_kode(pasang, tmp_path):
+    c = cfg(SEG_MAX_DURATION_SEC="240")
+    pasang(c, lambda t, m, i: jawab_segmentasi(m, ukuran=999))    # model memberi SATU segmen untuk semuanya
+    chunks = buat_potongan(600, 10)                        # 60 potongan, 600 dtk
+    out = QwenSegmenter(c).segment(ctx(c, tmp_path, 600), chunks)
+    assert len(out.segments) == 3 and galat_segmen(chunks, out.segments) == []
+    waktu = {k["code"]: k for k in chunks}
+    for sg in out.segments:
+        assert waktu[sg["endChunk"]]["endSec"] - waktu[sg["startChunk"]]["startSec"] <= 240.0
+    assert [sg["topic"] for sg in out.segments] == [f"Subtopik T001 (bagian {i}/3)" for i in (1, 2, 3)]
+    ex = out.model_run["extra"]
+    assert ex["maxDurationSec"] == 240.0 and ex["segmentCount"] == 3
+    assert len(ex["splitByDuration"]) == 1 and ex["splitByDuration"][0]["parts"] == 3
+    assert validasi_segmen(chunks, out.segments, 600.0) == []
+
+
+def test_batas_durasi_nonaktif_membiarkan_segmen_panjang(pasang, tmp_path):
+    c = cfg(SEG_MAX_DURATION_SEC="0")
+    pasang(c, lambda t, m, i: jawab_segmentasi(m, ukuran=999))
+    chunks = buat_potongan(600, 10)
+    out = QwenSegmenter(c).segment(ctx(c, tmp_path, 600), chunks)
+    assert len(out.segments) == 1 and out.model_run["extra"]["maxDurationSec"] is None
+    assert out.model_run["extra"]["splitByDuration"] == []
+
+
+def test_segmen_model_yang_sudah_pendek_tidak_diubah(pasang, tmp_path):
+    c = cfg(SEG_MAX_DURATION_SEC="240")
+    pasang(c, lambda t, m, i: jawab_segmentasi(m, ukuran=10))       # 10 potongan @10 dtk = 100 dtk per segmen
+    chunks = buat_potongan(600, 10)
+    out = QwenSegmenter(c).segment(ctx(c, tmp_path, 600), chunks)
+    assert len(out.segments) == 6 and out.model_run["extra"]["splitByDuration"] == []
+    assert all("(bagian" not in sg["topic"] for sg in out.segments)

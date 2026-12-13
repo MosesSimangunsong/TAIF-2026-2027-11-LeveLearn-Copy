@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import copy
 import logging
+import math
 import time
 
 from .. import prompt_segmentasi as P
@@ -193,6 +194,132 @@ def gabung_usulan(n: int, jendela: list[tuple[int, int]], usulan: list[list[dict
                                                 "mergedShortSegments": digabung}
 
 
+# ------------------------------------------------------------ batas durasi (ADR-0020)
+def _mulai(chunks: list[dict], p: int) -> float:
+    return float(chunks[p]["startSec"])
+
+
+def _jeda(chunks: list[dict], p: int) -> float:
+    """Jeda bicara (detik) tepat sebelum potongan p."""
+    return max(0.0, _mulai(chunks, p) - float(chunks[p - 1]["endSec"]))
+
+
+def _pecah_dengan_k(chunks: list[dict], awal: int, akhir: int, maks_detik: float, k: int) -> list[int]:
+    """Pembagian ke `k` bagian: titik potong dipilih berurutan (lihat `pecah_satu_segmen`)."""
+    t0, t1 = _mulai(chunks, awal), float(chunks[akhir]["endSec"])
+    panjang_ideal = (t1 - t0) / k
+    toleransi = 0.2 * panjang_ideal
+    potong: list[int] = []
+    prev = awal
+    for j in range(1, k):
+        if prev >= akhir:
+            break
+        ideal = t0 + panjang_ideal * j
+        t_prev = _mulai(chunks, prev)
+        kandidat = []
+        for p in range(prev + 1, akhir + 1):
+            tp = _mulai(chunks, p)
+            if tp - t_prev > maks_detik + 1e-6:
+                break                                   # bagian ini sudah terlalu panjang; selanjutnya lebih panjang
+            if t1 - tp > (k - j) * maks_detik + 1e-6:
+                continue                                # sisa durasi tidak akan muat di bagian yang tersisa
+            kandidat.append(p)
+        if not kandidat:
+            kandidat = list(range(prev + 1, akhir + 1))
+        dekat = [p for p in kandidat if abs(_mulai(chunks, p) - ideal) <= toleransi]
+        if dekat:
+            p = max(dekat, key=lambda x: (_jeda(chunks, x), -abs(_mulai(chunks, x) - ideal)))
+        else:
+            p = min(kandidat, key=lambda x: abs(_mulai(chunks, x) - ideal))
+        potong.append(p)
+        prev = p
+    return potong
+
+
+def _pecah_serakah(chunks: list[dict], awal: int, akhir: int, maks_detik: float) -> list[int]:
+    """Cadangan yang menjamin tiap bagian <= maks_detik selama tiap potongan sendiri <= maks_detik: dari awal
+    bagian, ambil potongan selama masih muat; titik potong dipilih di jeda terpanjang pada rentang 60%-100%
+    batas (seri: yang lebih akhir). Bagian bisa kurang rata dibanding `_pecah_dengan_k`."""
+    potong: list[int] = []
+    s = awal
+    while True:
+        ts = _mulai(chunks, s)
+        e = s
+        while e + 1 <= akhir and float(chunks[e + 1]["endSec"]) - ts <= maks_detik + 1e-6:
+            e += 1
+        if e >= akhir:
+            return potong
+        kandidat = [c for c in range(s + 1, e + 2) if float(chunks[c - 1]["endSec"]) - ts >= 0.6 * maks_detik]
+        c = max(kandidat or [e + 1], key=lambda x: (_jeda(chunks, x), x))
+        potong.append(c)
+        s = c
+
+
+def _bagian_terpanjang(chunks: list[dict], awal: int, akhir: int, potong: list[int]) -> float:
+    """Durasi isi (awal potongan pertama sampai akhir potongan terakhir) bagian terpanjang."""
+    batas = [awal] + potong + [akhir + 1]
+    return max(float(chunks[b - 1]["endSec"]) - _mulai(chunks, a) for a, b in zip(batas, batas[1:]))
+
+
+def pecah_satu_segmen(chunks: list[dict], awal: int, akhir: int, maks_detik: float) -> list[int]:
+    """Posisi awal bagian-bagian BARU (tanpa `awal`) bila segmen potongan [awal, akhir] lebih panjang dari
+    `maks_detik`; kosong bila tidak perlu dibelah.
+
+    Segmen dibagi menjadi k bagian, mulai dari k = ceil(durasi / maks). Tiap titik potong dipilih di antara awal
+    potongan yang membuat bagian itu tidak melebihi `maks_detik` dan bagian-bagian sisanya masih muat. Di dekat
+    waktu ideal (pembagian rata, toleransi 20% panjang bagian), dipilih jeda bicara terpanjang supaya pemotongan
+    jatuh di antara kalimat/gagasan, bukan di tengah penjelasan. Tanpa kandidat di dekat ideal, dipilih yang
+    paling dekat dengan ideal.
+
+    Bila durasi hampir pas kelipatan batas atau potongan panjang dibanding batas, pembagian ke k bagian bisa
+    gagal di tengah jalan (granularitas potongan): k dinaikkan sampai 5 kali, lalu dipakai `_pecah_serakah`.
+    Bila tetap mustahil (satu potongan lebih panjang dari batas), dipakai pembagian dengan bagian terpanjang
+    paling pendek, dan bagian itu boleh melebihi batas."""
+    t0, t1 = _mulai(chunks, awal), float(chunks[akhir]["endSec"])
+    if maks_detik <= 0 or t1 - t0 <= maks_detik:
+        return []
+    k0 = math.ceil((t1 - t0) / maks_detik - 1e-9)
+    terbaik: tuple[float, list[int]] | None = None
+    for k in range(k0, k0 + 6):
+        potong = _pecah_dengan_k(chunks, awal, akhir, maks_detik, k)
+        terpanjang = _bagian_terpanjang(chunks, awal, akhir, potong)
+        if terpanjang <= maks_detik + 1e-6:
+            return potong
+        if terbaik is None or terpanjang < terbaik[0]:
+            terbaik = (terpanjang, potong)
+    potong = _pecah_serakah(chunks, awal, akhir, maks_detik)
+    terpanjang = _bagian_terpanjang(chunks, awal, akhir, potong)
+    return potong if terpanjang <= maks_detik + 1e-6 or terpanjang < terbaik[0] else terbaik[1]
+
+
+def batasi_durasi(chunks: list[dict], batas: list[int], topik: dict[int, str],
+                  maks_detik: float) -> tuple[list[int], dict[int, str], list[dict]]:
+    """Belah setiap segmen yang lebih panjang dari `maks_detik` (lihat `pecah_satu_segmen`). Topik bagian
+    diturunkan dari topik segmen asal + " (bagian i/k)". Kembalikan (batas baru, topik baru, catatan pembelahan)."""
+    if maks_detik <= 0:
+        return batas, topik, []
+    n = len(chunks)
+    baru: list[int] = []
+    topik_baru: dict[int, str] = {}
+    catatan: list[dict] = []
+    for i, p in enumerate(batas):
+        q = (batas[i + 1] if i + 1 < len(batas) else n) - 1
+        potong = pecah_satu_segmen(chunks, p, q, maks_detik)
+        dasar = topik.get(p, "")
+        if not potong:
+            baru.append(p)
+            topik_baru[p] = dasar
+            continue
+        awal_bagian = [p] + potong
+        for m, a in enumerate(awal_bagian, start=1):
+            baru.append(a)
+            topik_baru[a] = f"{dasar or 'Segmen panjang'} (bagian {m}/{len(awal_bagian)})"
+        catatan.append({"startChunk": chunks[p]["code"], "endChunk": chunks[q]["code"],
+                        "durationSec": round(float(chunks[q]["endSec"]) - _mulai(chunks, p), 2),
+                        "parts": len(awal_bagian), "cutBefore": [chunks[a]["code"] for a in potong]})
+    return baru, topik_baru, catatan
+
+
 def segmen_dari_batas(chunks: list[dict], batas: list[int], topik: dict[int, str]) -> list[dict]:
     n = len(chunks)
     hasil = []
@@ -261,6 +388,11 @@ class QwenSegmenter(QwenStage, Segmenter):
             usulan.append(segs)
 
         batas, topik, ringkas = gabung_usulan(len(chunks), jendela, usulan, cfg.seg_min_chunks)
+        sebelum = len(batas)
+        batas, topik, dibelah = batasi_durasi(chunks, batas, topik, cfg.seg_max_duration_sec)
+        if dibelah:
+            log.info("Batas durasi %.0f dtk: %d segmen usulan model dibelah menjadi %d segmen",
+                     cfg.seg_max_duration_sec, len(dibelah), len(batas) - sebelum + len(dibelah))
         segments = segmen_dari_batas(chunks, batas, topik)
         galat = validasi_segmen(chunks, segments, ctx.duration_sec or None)
         if galat:
@@ -280,6 +412,7 @@ class QwenSegmenter(QwenStage, Segmenter):
             "maxChunks": cfg.seg_max_chunks or None, "merge": METODE_GABUNG,
             "droppedBoundaries": ringkas["droppedBoundaries"],
             "mergedShortSegments": ringkas["mergedShortSegments"], "segmentCount": len(segments),
+            "maxDurationSec": cfg.seg_max_duration_sec or None, "splitByDuration": dibelah,
             "baseModelOnly": True})
         log.info("Segmentasi: %d potongan -> %d segmen (%d jendela, %d pemanggilan)", len(chunks), len(segments),
                  K, len(calls))
