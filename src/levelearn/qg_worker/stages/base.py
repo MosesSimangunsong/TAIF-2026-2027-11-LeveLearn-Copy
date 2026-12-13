@@ -59,6 +59,7 @@ class Segment:
     chunks: list[dict] = field(default_factory=list)   # potongan transkrip {code,startSec,endSec,text}
     frames: list[Frame] = field(default_factory=list)
     frame_info: dict = field(default_factory=dict)      # ringkasan pemilihan frame (LV-011), dicatat di ModelRun QG
+    frame_limit: int | None = None                      # batas jumlah frame ke model setelah OOM (ADR-0020); diisi tahap QG
 
     def evidence_ids(self, frames: bool = True) -> set[str]:
         """ID yang sah untuk evidence_ids. Mode masukan T (tanpa frame) -> hanya kode transkrip."""

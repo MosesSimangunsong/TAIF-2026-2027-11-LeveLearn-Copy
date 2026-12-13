@@ -79,6 +79,17 @@ def _progres(stage: str, frac: float) -> int:
     return round(a + (b - a) * max(0.0, min(1.0, frac)))
 
 
+def _id_sah(seg: Segment, run: dict) -> set[str]:
+    """ID yang sah untuk evidence_ids: potongan transkrip + frame yang BENAR-BENAR ditampilkan ke model.
+    Mode T: hanya transkrip. ModelRun tanpa daftar frame (tahap tiruan): semua frame segmen."""
+    if run.get("inputMode") == "T":
+        return seg.evidence_ids(frames=False)
+    tampil = (run.get("extra") or {}).get("frameIds")
+    if tampil is None:
+        return seg.evidence_ids()
+    return seg.evidence_ids(frames=False) | {str(i) for i in tampil}
+
+
 def _simpan_json(work: Path, nama: str, obj) -> None:
     """Jejak lokal (folder kerja/model_runs) untuk dikirim balik bila ada masalah; dihapus bersama folder
     kerja kecuali KEEP_WORK_FILES=true."""
@@ -261,7 +272,7 @@ class Runner:
         hb.kirim("GENERATING", _progres("GENERATING", 0), "Pembangkitan soal")
         for i, seg in enumerate(segments):
             out = st.question_generator.generate(ctx, seg)
-            ids = seg.evidence_ids(frames=out.model_run.get("inputMode") != "T")
+            ids = _id_sah(seg, out.model_run)
             mapping = map_qg(out.raw_text, out.model_run, ids, teks_parse=out.text)
             _simpan_json(ctx.work_dir, f"qg_seg{seg.index:03d}.json", mapping.result)
             slots = c.post_qg(job_id, seg.id, mapping.result)
@@ -271,7 +282,7 @@ class Runner:
             for s in ok_backend:
                 soal = mapping.ok_questions[s["slotIndex"]]
                 ae_out = st.explanation_generator.explain(ctx, seg, soal)
-                ids_ae = seg.evidence_ids(frames=ae_out.model_run.get("inputMode") != "T")
+                ids_ae = _id_sah(seg, ae_out.model_run)
                 ae_res = map_ae(ae_out.raw_text, ae_out.model_run, soal, ids_ae, teks_parse=ae_out.text)
                 _simpan_json(ctx.work_dir, f"ae_seg{seg.index:03d}_slot{s['slotIndex']}.json", ae_res)
                 c.post_ae(job_id, s["id"], ae_res)

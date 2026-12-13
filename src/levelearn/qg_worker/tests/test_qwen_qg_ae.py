@@ -9,7 +9,9 @@ from qg_worker.model import loader as L
 from qg_worker.qg_mapping import map_ae, map_qg
 from qg_worker.stages.base import Frame, JobContext, Segment
 from qg_worker.stages.mock import buat_potongan
+from qg_worker.runner import _id_sah
 from qg_worker.stages.qwen_ae import QwenExplanationGenerator
+from qg_worker.stages.qwen_common import adalah_oom, indeks_merata, tangga_frame
 from qg_worker.stages.qwen_qg import QwenQuestionGenerator
 
 from fake_model import FakeLoader, jawab_ae, jawab_qg, kode_frame, soal_dari_pesan_ae
@@ -131,12 +133,13 @@ def test_qg_insufficient_context_pilot02(pasang, segmen, tmp_path, pilot02):
 
 def test_qg_galat_runtime_diulang_lalu_berhasil(pasang, segmen, tmp_path):
     c = cfg(GEN_MAX_ATTEMPTS="3", GEN_RETRY_BACKOFF_SEC="7")
-    hasil = iter([RuntimeError("CUDA out of memory"), None])
+    hasil = iter([RuntimeError("CUDA error: unspecified launch failure"), None])
     fake = pasang(c, lambda t, m, i: next(hasil) or jawab_qg(m))
     jeda = []
     out = QwenQuestionGenerator(c, sleep=jeda.append).generate(ctx(c, tmp_path, segmen), segmen)
     assert len(fake.calls) == 2 and fake.calls[0]["messages"] == fake.calls[1]["messages"] and jeda == [7.0]
-    assert out.model_run["extra"]["attempts"] == 2 and "CUDA out of memory" in out.model_run["extra"]["runtimeErrors"][0]
+    assert out.model_run["extra"]["attempts"] == 2 and "launch failure" in out.model_run["extra"]["runtimeErrors"][0]
+    assert "oomFallback" not in out.model_run["extra"]
     assert [s["status"] for s in petakan_qg(out, segmen).result["slots"]] == ["OK"] * 3
 
 
@@ -227,3 +230,126 @@ def test_ae_galat_runtime_habis(pasang, segmen, tmp_path):
     r = map_ae(out.raw_text, out.model_run, ok[1], segmen.evidence_ids(), teks_parse=out.text)
     assert r["parseStatus"] == "failed" and "galat runtime" in r["failureReason"]
     assert r["modelRun"]["task"] == "AE" and r["modelRun"]["extra"]["questionId"] == "Q001"
+
+
+# ------------------------------------------------------------ OOM: penurunan frame bertahap (ADR-0020)
+OOM = "CUDA out of memory. Tried to allocate 9.67 GiB. GPU 0 has a total capacity of 14.56 GiB"
+
+
+@pytest.fixture
+def segmen5(tmp_path):
+    """Segmen dengan 5 frame (jumlah frame pilot)."""
+    from PIL import Image
+    frames = []
+    for k, t in enumerate((5.0, 12.0, 20.0, 28.0, 36.0), start=1):
+        p = tmp_path / f"F{k:03d}.jpg"
+        Image.new("RGB", (64, 36), (k * 40, 20, 20)).save(p, "JPEG")
+        frames.append(Frame(code=f"F{k:03d}", t_abs=t, path=p, width=64, height=36))
+    return Segment(id=102, index=1, start_sec=0, end_sec=40, topic="t", chunks=buat_potongan(40, 10), frames=frames,
+                   frame_info={"candidates": 8, "afterDedup": 5, "selected": 5})
+
+
+def oom_bila(batas):
+    """Responder: CUDA OOM bila jumlah gambar > batas, selain itu QG/AE normal."""
+    def r(task, messages, images):
+        if len(images or []) > batas:
+            return RuntimeError(OOM)
+        return jawab_qg(messages) if task == "QG" else jawab_ae(messages)
+    return r
+
+
+def test_helper_oom_tangga_dan_indeks():
+    assert adalah_oom(RuntimeError(OOM)) and adalah_oom(RuntimeError("CUDA Out Of Memory"))
+    assert not adalah_oom(RuntimeError("device-side assert"))
+    assert tangga_frame(5, [3, 0]) == [5, 3, 0] and tangga_frame(2, [3, 0]) == [2, 0]
+    assert tangga_frame(0, [3, 0]) == [0] and tangga_frame(5, []) == [5]
+    assert indeks_merata(5, 3) == [0, 2, 4] and indeks_merata(5, 1) == [0] and indeks_merata(5, 0) == []
+    assert indeks_merata(5, 9) == [0, 1, 2, 3, 4]
+    assert indeks_merata(27, 5) == [0, 6, 13, 20, 26]          # F001, F007, F014, F021, F027 (frame pilot, ADR-0016)
+
+
+def test_indeks_merata_setara_dengan_pilih_frame_riset():
+    from qg_worker import research
+    for total in (2, 3, 5, 9, 27, 40):
+        for n in range(2, total):
+            assert indeks_merata(total, n) == research.pilih_frame(list(range(total)), n), (total, n)
+
+
+def test_qg_oom_turun_ke_tiga_frame_tanpa_mengulang_masukan_sama(pasang, segmen5, tmp_path):
+    c = cfg(GEN_MAX_ATTEMPTS="3", GEN_RETRY_BACKOFF_SEC="7")
+    fake = pasang(c, oom_bila(3))
+    jeda = []
+    out = QwenQuestionGenerator(c, sleep=jeda.append).generate(ctx(c, tmp_path, segmen5), segmen5)
+    assert [len(x["images"] or []) for x in fake.calls] == [5, 3] and jeda == []     # OOM tidak diulang, tanpa jeda
+    ex = out.model_run["extra"]
+    assert ex["frameIds"] == ["F001", "F003", "F005"] and out.model_run["inputMode"] == "V"
+    assert ex["oomFallback"]["framesStart"] == 5 and ex["oomFallback"]["framesUsed"] == 3
+    assert ex["oomFallback"]["succeeded"] is True and "out of memory" in ex["oomFallback"]["steps"][0]["error"]
+    assert ex["attempts"] == 2 and out.model_run["frames"]["count"] == 3
+    assert segmen5.frame_limit == 3
+    assert [s["status"] for s in petakan_qg(out, segmen5).result["slots"]] == ["OK"] * 3
+
+
+def test_qg_oom_sampai_tanpa_frame_mode_t(pasang, segmen5, tmp_path):
+    c = cfg()
+    fake = pasang(c, oom_bila(0))
+    out = QwenQuestionGenerator(c, sleep=lambda s: None).generate(ctx(c, tmp_path, segmen5), segmen5)
+    assert [len(x["images"] or []) for x in fake.calls] == [5, 3, 0]
+    assert out.model_run["inputMode"] == "T" and out.model_run["extra"]["frameIds"] == []
+    assert out.model_run["extra"]["oomFallback"]["framesUsed"] == 0 and segmen5.frame_limit == 0
+    assert [s["status"] for s in petakan_qg(out, segmen5).result["slots"]] == ["OK"] * 3
+
+
+def test_qg_oom_semua_anak_tangga_gagal(pasang, segmen5, tmp_path):
+    c = cfg(GEN_MAX_ATTEMPTS="2")
+    fake = pasang(c, lambda t, m, i: RuntimeError(OOM))
+    out = QwenQuestionGenerator(c, sleep=lambda s: None).generate(ctx(c, tmp_path, segmen5), segmen5)
+    # 5 frame (1x), 3 frame (1x), lalu tanpa frame: OOM di anak tangga terakhir diulang GEN_MAX_ATTEMPTS kali
+    assert [len(x["images"] or []) for x in fake.calls] == [5, 3, 0, 0]
+    assert out.raw_text == "" and set(out.model_run) == MODEL_RUN_KEYS
+    ex = out.model_run["extra"]
+    assert ex["oomFallback"]["succeeded"] is False and ex["oomFallback"]["framesUsed"] == 0
+    assert ex["attempts"] == 4 and "out of memory" in ex["generationError"]
+    assert segmen5.frame_limit is None
+    m = petakan_qg(out, segmen5)
+    assert [s["status"] for s in m.result["slots"]] == ["GENERATION_FAILED"] * 3
+
+
+def test_qg_oom_penurunan_dimatikan_mengulang_masukan_sama(pasang, segmen5, tmp_path):
+    c = cfg(GEN_OOM_FRAME_STEPS="off", GEN_MAX_ATTEMPTS="2", GEN_RETRY_BACKOFF_SEC="7")
+    fake = pasang(c, lambda t, m, i: RuntimeError(OOM))
+    jeda = []
+    out = QwenQuestionGenerator(c, sleep=jeda.append).generate(ctx(c, tmp_path, segmen5), segmen5)
+    assert [len(x["images"] or []) for x in fake.calls] == [5, 5] and jeda == [7.0]
+    assert fake.calls[0]["messages"] == fake.calls[1]["messages"] and "oomFallback" not in out.model_run["extra"]
+
+
+def test_ae_mulai_dari_jumlah_frame_yang_terbukti_muat_pada_qg(pasang, segmen5, tmp_path):
+    c = cfg()
+    fake = pasang(c, oom_bila(3))
+    qg = QwenQuestionGenerator(c, sleep=lambda s: None).generate(ctx(c, tmp_path, segmen5), segmen5)
+    soal = petakan_qg(qg, segmen5).ok_questions[1]
+    fake.calls.clear()
+    ae = QwenExplanationGenerator(c, sleep=lambda s: None).explain(ctx(c, tmp_path, segmen5), segmen5, soal)
+    assert [len(x["images"] or []) for x in fake.calls] == [3]           # tidak mencoba 5 frame lagi
+    assert ae.model_run["extra"]["frameIds"] == ["F001", "F003", "F005"] and "oomFallback" not in ae.model_run["extra"]
+
+
+def test_ae_sendiri_turun_saat_oom(pasang, segmen5, tmp_path):
+    c = cfg()
+    fake = pasang(c)                                                       # QG berhasil dengan 5 frame
+    soal = _soal_ok(c, fake, segmen5, tmp_path)[1]
+    fake.responder = oom_bila(3)                                           # AE butuh lebih banyak memori
+    ae = QwenExplanationGenerator(c, sleep=lambda s: None).explain(ctx(c, tmp_path, segmen5), segmen5, soal)
+    assert [len(x["images"] or []) for x in fake.calls] == [5, 3]
+    assert ae.model_run["extra"]["oomFallback"]["framesUsed"] == 3 and ae.model_run["extra"]["questionId"] == soal["id"]
+
+
+def test_id_sah_hanya_frame_yang_ditampilkan(segmen5):
+    transkrip = {c["code"] for c in segmen5.chunks}
+    semua = {f"F{k:03d}" for k in range(1, 6)}
+    run = {"inputMode": "V", "extra": {"frameIds": ["F001", "F003", "F005"]}}
+    assert _id_sah(segmen5, run) == transkrip | {"F001", "F003", "F005"}
+    assert _id_sah(segmen5, {"inputMode": "T", "extra": {"frameIds": []}}) == transkrip
+    assert _id_sah(segmen5, {"inputMode": "V", "extra": {}}) == transkrip | semua
+    assert _id_sah(segmen5, {"inputMode": "V"}) == transkrip | semua

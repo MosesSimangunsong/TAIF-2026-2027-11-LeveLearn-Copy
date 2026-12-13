@@ -9,7 +9,9 @@ Satu pemanggilan per segmen yang menargetkan 3 soal pilihan ganda (4 opsi A–D,
 - respons mentah disimpan APA ADANYA (folder kerja + rawText) sebelum parsing. Parsing, validasi, dan
   pemetaan 3 slot (hanya 3 soal pertama) dilakukan runner lewat `qg_mapping.map_qg`;
 - percobaan ulang HANYA untuk galat runtime (GEN_MAX_ATTEMPTS), tidak pernah untuk memperbaiki isi.
-  Bila semua percobaan gagal, rawText kosong + `extra.generationError` -> ketiga slot GENERATION_FAILED.
+  CUDA OOM tidak diulang dengan masukan sama: jumlah frame diturunkan bertahap (ADR-0020) dan dicatat di
+  `extra.oomFallback`. Bila semua percobaan gagal, rawText kosong + `extra.generationError` -> ketiga slot
+  GENERATION_FAILED.
 """
 from __future__ import annotations
 
@@ -19,7 +21,7 @@ from .. import research
 from ..modelrun import model_run as buat_run
 from .base import GenerationOutput, JobContext, QuestionGenerator, Segment
 from .frames import konfigurasi_frame
-from .qwen_common import QwenStage, generate_dengan_ulang, konteks_segmen, simpan_mentah
+from .qwen_common import QwenStage, generate_tahan_oom, label_segmen, ringkas_oom, simpan_mentah
 
 log = logging.getLogger(__name__)
 
@@ -51,16 +53,18 @@ class QwenQuestionGenerator(QwenStage, QuestionGenerator):
     def generate(self, ctx: JobContext, segment: Segment) -> GenerationOutput:
         cfg = ctx.cfg
         versi = research.versi_prompt("qg")
-        k = konteks_segmen(ctx, segment, cfg.qg_input_mode)
-        messages = research.susun_pesan("qg", k["segment"], k["frames"], k["transkrip"])
         loader = self.loader(cfg)
-        extra = extra_frame(ctx, segment, k)
-        h, galat = generate_dengan_ulang(loader, cfg, "QG", messages, k["images"] or None, sleep=self._sleep,
-                                         label=k["segment"]["segment_id"],
-                                         frames_max_side=cfg.frame_max_side if k["images"] else None)
+        r = generate_tahan_oom(
+            loader, cfg, "QG", ctx, segment,
+            lambda k: research.susun_pesan("qg", k["segment"], k["frames"], k["transkrip"]),
+            sleep=self._sleep, label=label_segmen(ctx, segment))
+        k, h, galat = r.k, r.hasil, r.galat
+        extra = {**extra_frame(ctx, segment, k), **ringkas_oom(r)}
         if h is None:
             log.error("QG segmen %d gagal setelah %d percobaan runtime", segment.index, len(galat))
             return GenerationOutput("", run_gagal(ctx, "QG", versi, k["input_mode"], galat, extra, loader))
+        if r.turun:
+            segment.frame_limit = r.n_frame   # AE segmen ini mulai dari jumlah frame yang terbukti muat
         simpan_mentah(ctx, f"qg_seg{segment.index:03d}.raw.txt", h.raw_text)
         run = loader.model_run(h, versi, k["input_mode"], extra={**extra, "attempts": len(galat) + 1,
                                                                  "runtimeErrors": galat})
