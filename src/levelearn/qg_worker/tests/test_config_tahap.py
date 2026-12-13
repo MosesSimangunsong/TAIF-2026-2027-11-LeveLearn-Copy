@@ -106,3 +106,18 @@ def test_bawaan_segmentasi_dan_qg():
     assert (c.seg_window_chunks, c.seg_window_overlap, c.seg_max_attempts, c.seg_min_chunks, c.seg_max_chunks) ==         (120, 20, 3, 1, 0)
     assert (c.qg_input_mode, c.gen_max_attempts, c.model_preload) == ("V", 2, True)
     assert cfg(QG_INPUT_MODE="t").qg_input_mode == "T"
+
+
+def test_batas_durasi_segmen_dan_langkah_oom_bawaan_dan_validasi():
+    c = cfg()
+    assert c.seg_max_duration_sec == 240.0 and c.oom_frame_steps() == [3, 0]
+    assert cfg(SEG_MAX_DURATION_SEC="0").seg_max_duration_sec == 0
+    assert cfg(SEG_MAX_DURATION_SEC="300.5").seg_max_duration_sec == 300.5
+    assert cfg(GEN_OOM_FRAME_STEPS="4, 2,0").oom_frame_steps() == [4, 2, 0]
+    for mati in ("off", "none", "-"):
+        assert cfg(GEN_OOM_FRAME_STEPS=mati).oom_frame_steps() == []
+    with pytest.raises(ValueError, match="SEG_MAX_DURATION_SEC"):
+        cfg(SEG_MAX_DURATION_SEC="-1")
+    for buruk in ("3,3", "0,3", "a,b", "-1"):
+        with pytest.raises(ValueError, match="GEN_OOM_FRAME_STEPS"):
+            cfg(GEN_OOM_FRAME_STEPS=buruk)

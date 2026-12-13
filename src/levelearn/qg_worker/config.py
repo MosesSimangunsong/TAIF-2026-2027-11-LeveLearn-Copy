@@ -110,10 +110,17 @@ class Config:
     seg_max_attempts: int = 3             # percobaan per jendela bila usulan tidak valid (termasuk yang pertama)
     seg_min_chunks: int = 1               # minimum potongan per segmen (1 = tanpa batas)
     seg_max_chunks: int = 0               # maksimum potongan per segmen di dalam jendela (0 = tanpa batas)
+    # Batas durasi segmen (ADR-0020): segmen hasil usulan model yang lebih panjang dibelah KODE di jeda bicara.
+    # 240 dtk ≈ 4,4 ribu token masukan QG pada kecepatan bicara segmen pilot (perkiraan; anggaran ADR-0016: 4.274).
+    # 0 = tanpa batas.
+    seg_max_duration_sec: float = 240.0
     # QG/AE Qwen (LV-013/014)
     qg_input_mode: str = "V"              # V = transkrip + frame, T = transkrip saja (berlaku untuk QG dan AE)
-    gen_max_attempts: int = 2             # percobaan per pemanggilan QG/AE, HANYA untuk galat runtime
+    gen_max_attempts: int = 2             # percobaan per pemanggilan QG/AE, HANYA untuk galat runtime non-OOM
     gen_retry_backoff_sec: float = 5.0
+    # Penurunan bertahap saat CUDA OOM (ADR-0020): jumlah frame yang dicoba berikutnya, menurun, dipisah koma.
+    # "3,0" = coba 3 frame lalu tanpa frame (mode T). "off" = OOM tidak diturunkan (hanya diulang seperti galat lain).
+    gen_oom_frame_steps: str = "3,0"
     work_dir: Path = field(default_factory=lambda: PAKET_DIR / ".work")
     keep_work_files: bool = False
     # Khusus mode tiruan
@@ -183,9 +190,11 @@ class Config:
             seg_max_attempts=i("SEG_MAX_ATTEMPTS", d.seg_max_attempts),
             seg_min_chunks=i("SEG_MIN_CHUNKS", d.seg_min_chunks),
             seg_max_chunks=i("SEG_MAX_CHUNKS", d.seg_max_chunks),
+            seg_max_duration_sec=f("SEG_MAX_DURATION_SEC", d.seg_max_duration_sec),
             qg_input_mode=str(s("QG_INPUT_MODE", d.qg_input_mode)).strip().upper(),
             gen_max_attempts=i("GEN_MAX_ATTEMPTS", d.gen_max_attempts),
             gen_retry_backoff_sec=f("GEN_RETRY_BACKOFF_SEC", d.gen_retry_backoff_sec),
+            gen_oom_frame_steps=str(s("GEN_OOM_FRAME_STEPS", d.gen_oom_frame_steps)).strip().lower(),
             work_dir=Path(s("WORK_DIR", d.work_dir)),
             keep_work_files=b("KEEP_WORK_FILES", "false"),
             mock_chunk_sec=f("MOCK_CHUNK_SEC", d.mock_chunk_sec),
@@ -222,10 +231,26 @@ class Config:
             raise ValueError("SEG_MAX_ATTEMPTS >= 1 dan GEN_MAX_ATTEMPTS >= 1")
         if self.seg_min_chunks < 1 or (self.seg_max_chunks and self.seg_max_chunks < self.seg_min_chunks):
             raise ValueError("SEG_MIN_CHUNKS >= 1 dan SEG_MAX_CHUNKS = 0 atau >= SEG_MIN_CHUNKS")
+        if self.seg_max_duration_sec < 0:
+            raise ValueError("SEG_MAX_DURATION_SEC >= 0 (0 = tanpa batas)")
+        self.oom_frame_steps()  # memvalidasi GEN_OOM_FRAME_STEPS
         if self.qg_input_mode not in ("T", "V"):
             raise ValueError(f"QG_INPUT_MODE harus T atau V, bukan {self.qg_input_mode!r}")
         if self.mock_chunk_sec <= 0 or self.mock_max_segments < 1:
             raise ValueError("MOCK_CHUNK_SEC > 0 dan MOCK_MAX_SEGMENTS >= 1")
+
+    def oom_frame_steps(self) -> list[int]:
+        """Jumlah frame untuk percobaan berikutnya setelah CUDA OOM (menurun ketat). Kosong = tanpa penurunan."""
+        teks = (self.gen_oom_frame_steps or "").strip().lower()
+        if teks in ("", "off", "none", "-"):
+            return []
+        try:
+            langkah = [int(x) for x in teks.split(",")]
+        except ValueError:
+            raise ValueError(f"GEN_OOM_FRAME_STEPS harus bilangan dipisah koma atau 'off', bukan {teks!r}") from None
+        if any(n < 0 for n in langkah) or any(a <= b for a, b in zip(langkah, langkah[1:])):
+            raise ValueError(f"GEN_OOM_FRAME_STEPS harus menurun ketat dan tidak negatif, bukan {teks!r}")
+        return langkah
 
     def pilihan_tahap(self) -> dict[str, str]:
         """Implementasi per tahap: env tahap bila diisi, selain itu bawaan dari WORKER_MODE (ADR-0017 §6)."""
